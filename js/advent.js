@@ -268,9 +268,9 @@
     var hdr = document.getElementById('hdr'); if (!hdr || document.getElementById('advent-band')) return;
     var b = document.createElement('div'); b.id = 'advent-band'; b.className = 'ad-band';
     b.innerHTML = '<div class="ad-band-in">' + stake(lit, 'ad-mini') +
-      '<span class="ad-band-t"><strong><span class="lg">' + T.band + '</span><span class="sh" aria-hidden="true">' + (EN && +today !== +eve ? 'Advent ' + lit : T.band) + '</span></strong><span class="sep" aria-hidden="true">·</span><span>' + T.eveN(toEve) + '</span></span>' +
+      '<span class="ad-band-t"><strong><span class="lg">' + T.band + '</span><span class="sh">' + (EN && +today !== +eve ? 'Advent ' + lit : T.band) + '</span></strong><span class="sep" aria-hidden="true">·</span><span>' + T.eveN(toEve) + '</span></span>' +
       '<span class="ad-band-sp"></span>' +
-      '<button type="button" class="ad-band-b" data-advent-open>' + T.cal + ' <span aria-hidden="true">→</span></button>' +
+      '<button type="button" class="ad-band-b" data-advent-open><span class="lg">' + T.cal + ' <span aria-hidden="true">→</span></span><span class="sh">' + (EN ? 'Calendar' : 'Kalendern') + '</span></button>' +
       (RM ? '' : '<button type="button" class="ad-band-s" aria-pressed="' + snowOn() + '">' + (snowOn() ? T.snowOn : T.snowOff) + '</button>') + '</div>';
     hdr.insertAdjacentElement('afterend', b);
     b.addEventListener('click', function (e) {
