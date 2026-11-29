@@ -45,7 +45,7 @@
     lines: [
       'Advent begins today, and with it a new church year. In the glade the first candle is lit, in the middle of the darkest weeks of the year.',
       'Two candles are burning. The days keep getting shorter, and the light grows indoors, one candle at a time.',
-      luciaOn3 ? 'Third Sunday of Advent, and this year it falls on Lucia Day: three candles in the holder and a crown of light in the dark.' : 'Three candles are burning, and Lucia Day is near.',
+      luciaOn3 ? 'This year it falls on Lucia Day: three candles in the holder and a crown of light in the dark.' : 'Three candles are burning, and Lucia Day is near.',
       toSol > 1 ? 'All four candles are burning. The year turns at the winter solstice in ' + toSol + ' days, and Christmas is near.' : toSol === 1 ? 'All four candles are burning. The year turns at the winter solstice tomorrow, and Christmas is near.' : toSol === 0 ? 'All four candles are burning. Tonight the year turns at the winter solstice, and Christmas is near.' : 'All four candles are burning. The year has turned, and Christmas is near.'
     ],
     eveLine: 'All four candles are burning, and tonight it is Christmas. A peaceful Christmas from all of us at Vreta Solglänta.',
@@ -53,7 +53,7 @@
     eveN: function (n) { return n === 0 ? 'Christmas Eve today' : n === 1 ? '1 day to Christmas Eve' : n + ' days to Christmas Eve'; },
     solN: function (n) { return n === 0 ? 'Winter solstice today' : n === 1 ? '1 day to the winter solstice' : n + ' days to the winter solstice'; },
     candles: function (n) { return ['One', 'Two', 'Three', 'Four'][n - 1] + ' of four candles ' + (n === 1 ? 'is lit' : 'are lit'); },
-    tl: 'The days of Advent', ord: ORD.map(function (o) { return o + ' Sunday of Advent'; }), luc: 'Lucia Day', sol: 'Winter solstice', eveL: 'Christmas Eve', now: 'today', lucDay: 'Lucia Day',
+    tl: 'The days of Advent', ord: ORD.map(function (o) { return o + ' Sunday of Advent'; }), luc: 'Lucia Day', sol: 'Winter solstice', eveL: 'Christmas Eve', now: 'today',
     calH: 'Vreta’s <i>Advent calendar</i>', calI: 'One door a day, 1–24 December. Behind each door is a night plate after Haeckel from the Vreta collection.',
     locked: function (d) { return 'Opens ' + d + ' December'; }, door: function (n, t) { return 'Door ' + n + ': ' + t; }, doorL: function (n) { return 'Door ' + n + ', not open yet'; },
     first: 'The first door opens on 1 December. Until then the first candle is burning.',
@@ -67,7 +67,7 @@
     lines: [
       'I dag börjar advent och ett nytt kyrkoår. I gläntan tänds det första ljuset, mitt i årets mörkaste veckor.',
       'Två ljus brinner i staken. Dagarna blir allt kortare, och ljuset växer inomhus, ett ljus i taget.',
-      luciaOn3 ? 'Tredje advent, och i år samma dag som lucia: tre ljus i staken och en ljuskrona i mörkret.' : 'Tre ljus brinner i staken, och lucia är nära.',
+      luciaOn3 ? 'I år sammanfaller den med lucia: tre ljus i staken och en ljuskrona i mörkret.' : 'Tre ljus brinner i staken, och lucia är nära.',
       toSol > 1 ? 'Alla fyra ljus brinner. Om ' + toSol + ' dagar vänder året vid vintersolståndet, och julen är nära.' : toSol === 1 ? 'Alla fyra ljus brinner. I morgon vänder året vid vintersolståndet, och julen är nära.' : toSol === 0 ? 'Alla fyra ljus brinner. I kväll vänder året vid vintersolståndet, och julen är nära.' : 'Alla fyra ljus brinner. Året har vänt, och julen är nära.'
     ],
     eveLine: 'Alla fyra ljus brinner, och i kväll är det jul. God jul önskar vi på Vreta Solglänta.',
@@ -175,13 +175,13 @@
         '<div>' + '<h2 class="ad-h2">' + T.tl + '</h2>' + timeline() + '</div>' +
         '<figure class="ad-mistel"><img src="' + ROOT + 'pl/natt/vw_dec.jpg" alt="' + (EN ? 'Mistletoe, Viscum album, night plate after Haeckel' : 'Misteln, Viscum album, nattplansch i Haeckels anda') + '" loading="lazy" decoding="async" width="880" height="1100"></figure>' +
       '</div></section>' +
-      '<section class="ad-kal" id="ad-kalender"><div class="ad-wrap"><h2 class="ad-h2">' + T.calH + '</h2><p class="ad-intro">' + T.calI + '</p><div class="ad-doors"></div></div></section>' +
+      '<section class="ad-kal" id="ad-kalender"><div class="ad-wrap"><h2 class="ad-h2" tabindex="-1">' + T.calH + '</h2><p class="ad-intro">' + T.calI + '</p><div class="ad-doors"></div></div></section>' +
       '<div class="ad-lucka" hidden></div>';
     document.body.appendChild(plate);
     renderDoors();
     plate.addEventListener('click', function (e) {
       var c = e.target.closest('[data-close]'); if (c) { e.preventDefault(); close(); return; }
-      var a = e.target.closest('a[href="#ad-kalender"]'); if (a) { e.preventDefault(); $('#ad-kalender', plate).scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); return; }
+      var a = e.target.closest('a[href="#ad-kalender"]'); if (a) { e.preventDefault(); var k = $('#ad-kalender', plate); k.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); $('.ad-h2', k).focus({ preventScroll: true }); return; }
       var d = e.target.closest('.ad-door.open'); if (d) { lucka(+d.dataset.n, d); return; }
       var b = e.target.closest('[data-back]'); if (b) { stang(); return; }
       var r = e.target.closest('[data-plansch]'); if (r) { e.preventDefault(); var href = r.getAttribute('href'); close(); location.hash = href.slice(1); }
@@ -223,7 +223,7 @@
     if (snowOn()) snow($('.ad-sno', plate), 110, function () { return snowOn() && plate && plate.classList.contains('open'); });
     setTimeout(function () { var s = $('.ad-skip', plate); if (s) s.focus({ preventScroll: true }); }, 60);
   }
-  function openKal() { open(); setTimeout(function () { var k = $('#ad-kalender', plate); if (k) k.scrollIntoView(); }, 80); }
+  function openKal() { open(); setTimeout(function () { var k = $('#ad-kalender', plate); if (k) { k.scrollIntoView(); var h = $('.ad-h2', k); if (h) h.focus({ preventScroll: true }); } }, 90); }
   function close() {
     if (!plate) return;
     plate.classList.remove('open');
@@ -268,7 +268,7 @@
     var hdr = document.getElementById('hdr'); if (!hdr || document.getElementById('advent-band')) return;
     var b = document.createElement('div'); b.id = 'advent-band'; b.className = 'ad-band';
     b.innerHTML = '<div class="ad-band-in">' + stake(lit, 'ad-mini') +
-      '<span class="ad-band-t"><strong>' + T.band + '</strong><span class="sep" aria-hidden="true">·</span><span>' + T.eveN(toEve) + '</span></span>' +
+      '<span class="ad-band-t"><strong><span class="lg">' + T.band + '</span><span class="sh" aria-hidden="true">' + (EN && +today !== +eve ? 'Advent ' + lit : T.band) + '</span></strong><span class="sep" aria-hidden="true">·</span><span>' + T.eveN(toEve) + '</span></span>' +
       '<span class="ad-band-sp"></span>' +
       '<button type="button" class="ad-band-b" data-advent-open>' + T.cal + ' <span aria-hidden="true">→</span></button>' +
       (RM ? '' : '<button type="button" class="ad-band-s" aria-pressed="' + snowOn() + '">' + (snowOn() ? T.snowOn : T.snowOff) + '</button>') + '</div>';
