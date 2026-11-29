@@ -98,11 +98,11 @@ html.advent-lock,html.advent-lock body{overflow:hidden}
 /* bandet under sidhuvudet, på varje sida */
 .ad-band{position:relative;z-index:65;background:linear-gradient(90deg,#3A1419,#5A2028 50%,#3A1419);color:#FBF6EC;border-bottom:1px solid rgba(230,182,90,.55)}
 .ad-band-in{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:6px max(16px,env(safe-area-inset-left,0px))}
-.ad-band-t{font:600 14px/1.3 var(--sans);letter-spacing:.02em}
+.ad-band-t{font:600 14px/1.3 var(--sans);letter-spacing:.02em;white-space:nowrap}
 .ad-band-t strong{color:#E6B65A;font-weight:700}
 .ad-band-t .sep{margin:0 8px;color:rgba(230,182,90,.8)}
 .ad-band-sp{flex:1}
-.ad-band-b,.ad-band-s{min-height:36px;padding:0 14px;border-radius:999px;font:700 13px/1 var(--sans);cursor:pointer}
+.ad-band-b,.ad-band-s{white-space:nowrap;min-height:36px;padding:0 14px;border-radius:999px;font:700 13px/1 var(--sans);cursor:pointer}
 .ad-band-b{border:1px solid #E6B65A;background:#E6B65A;color:#2A1013}
 .ad-band-b:hover{background:#F0C873}
 .ad-band-s{border:1px solid rgba(243,234,219,.5);background:transparent;color:#FBF6EC}
@@ -121,8 +121,12 @@ html.advent-tid .hdr{box-shadow:0 1px 0 rgba(230,182,90,.35)}
 @media (max-width:560px){
   .ad-cal{grid-template-columns:repeat(3,1fr);gap:8px}
   .ad-tl li{grid-template-columns:6.5em 1fr;font-size:16px}
-  .ad-band-t .sep,.ad-band-t span:last-child{display:none}
-  .ad-band-s{display:none}
+  .ad-band-t .sep,.ad-band-t>span:last-child{display:none}
+  .ad-band-in{gap:8px}
+  .ad-band-b,.ad-band-s{padding:0 11px;font-size:12px}
+  .ad-band-t{font-size:13px}
+  .ad-mini{width:34px}
+  .ad-band-b span{display:none}
   .ad-logo{width:120px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -130,4 +134,5 @@ html.advent-tid .hdr{box-shadow:0 1px 0 rgba(230,182,90,.35)}
   .advent,.advent.open{transition:none}
   .ad-door.open img{transition:none}
 }
+.ad-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print{.advent,.ad-band,.ad-sitesno{display:none!important}}

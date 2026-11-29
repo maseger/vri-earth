@@ -45,20 +45,21 @@
     lines: [
       'Advent begins today, and with it a new church year. In the glade the first candle is lit, in the middle of the darkest weeks of the year.',
       'Two candles are burning. The days keep getting shorter, and the light grows indoors, one candle at a time.',
-      luciaOn3 ? 'Third Sunday of Advent, and this year it falls on Lucia: three candles in the holder and a crown of light in the dark.' : 'Three candles are burning, and Lucia is near.',
-      toSol > 0 ? 'Four candles are burning. The year turns at the winter solstice in ' + (toSol === 1 ? 'a day' : toSol + ' days') + ', and Christmas is only days away.' : 'Four candles are burning. The year has turned, and Christmas is only days away.'
+      luciaOn3 ? 'Third Sunday of Advent, and this year it falls on Lucia Day: three candles in the holder and a crown of light in the dark.' : 'Three candles are burning, and Lucia Day is near.',
+      toSol > 1 ? 'All four candles are burning. The year turns at the winter solstice in ' + toSol + ' days, and Christmas is near.' : toSol === 1 ? 'All four candles are burning. The year turns at the winter solstice tomorrow, and Christmas is near.' : toSol === 0 ? 'All four candles are burning. Tonight the year turns at the winter solstice, and Christmas is near.' : 'All four candles are burning. The year has turned, and Christmas is near.'
     ],
+    eveLine: 'All four candles are burning, and tonight it is Christmas. A peaceful Christmas from all of us at Vreta Solglänta.',
     tail: 'A new candle every Sunday until Christmas – the light is coming closer.',
     eveN: function (n) { return n === 0 ? 'Christmas Eve today' : n === 1 ? '1 day to Christmas Eve' : n + ' days to Christmas Eve'; },
     solN: function (n) { return n === 0 ? 'Winter solstice today' : n === 1 ? '1 day to the winter solstice' : n + ' days to the winter solstice'; },
-    candles: function (n) { return n + (n === 1 ? ' candle of four is lit' : ' candles of four are lit'); },
-    tl: 'The days of Advent', ord: ORD.map(function (o) { return o + ' Sunday of Advent'; }), luc: 'Lucia', sol: 'Winter solstice', eveL: 'Christmas Eve', now: 'today',
+    candles: function (n) { return ['One', 'Two', 'Three', 'Four'][n - 1] + ' of four candles ' + (n === 1 ? 'is lit' : 'are lit'); },
+    tl: 'The days of Advent', ord: ORD.map(function (o) { return o + ' Sunday of Advent'; }), luc: 'Lucia Day', sol: 'Winter solstice', eveL: 'Christmas Eve', now: 'today', lucDay: 'Lucia Day',
     calH: 'Vreta’s <i>Advent calendar</i>', calI: 'One door a day, 1–24 December. Behind each door is a night plate after Haeckel from the Vreta collection.',
     locked: function (d) { return 'Opens ' + d + ' December'; }, door: function (n, t) { return 'Door ' + n + ': ' + t; }, doorL: function (n) { return 'Door ' + n + ', not open yet'; },
     first: 'The first door opens on 1 December. Until then the first candle is burning.',
     read: 'Read about the plate', back: 'Back to the calendar', cal: 'Advent calendar', open: 'Open the Advent calendar',
     band: ORD[lit - 1] + ' Sunday of Advent', bandOff: 'Advent', snowOn: 'Snow: on', snowOff: 'Snow: off',
-    special: { 13: 'Lucia', 21: 'Winter solstice', 24: 'Christmas Eve' }
+    special: { 13: 'Lucia Day', 21: 'Winter solstice', 24: 'Christmas Eve' }
   } : {
     dlg: 'Advent på Vreta Solglänta', skip: 'Till platsen', close: 'Stäng',
     eyebrow: 'Vreta Solglänta · advent ' + Y,
@@ -67,12 +68,13 @@
       'I dag börjar advent och ett nytt kyrkoår. I gläntan tänds det första ljuset, mitt i årets mörkaste veckor.',
       'Två ljus brinner i staken. Dagarna blir allt kortare, och ljuset växer inomhus, ett ljus i taget.',
       luciaOn3 ? 'Tredje advent, och i år samma dag som lucia: tre ljus i staken och en ljuskrona i mörkret.' : 'Tre ljus brinner i staken, och lucia är nära.',
-      toSol > 0 ? 'Fyra ljus brinner. ' + (toSol === 1 ? 'I morgon' : 'Om ' + toSol + ' dagar') + ' vänder året vid vintersolståndet, och nu är det bara dagar kvar till jul.' : 'Fyra ljus brinner. Året har vänt, och nu är det bara dagar kvar till jul.'
+      toSol > 1 ? 'Alla fyra ljus brinner. Om ' + toSol + ' dagar vänder året vid vintersolståndet, och julen är nära.' : toSol === 1 ? 'Alla fyra ljus brinner. I morgon vänder året vid vintersolståndet, och julen är nära.' : toSol === 0 ? 'Alla fyra ljus brinner. I kväll vänder året vid vintersolståndet, och julen är nära.' : 'Alla fyra ljus brinner. Året har vänt, och julen är nära.'
     ],
+    eveLine: 'Alla fyra ljus brinner, och i kväll är det jul. God jul önskar vi på Vreta Solglänta.',
     tail: 'Ett nytt ljus varje söndag fram till jul – ljuset kommer närmare.',
     eveN: function (n) { return n === 0 ? 'Julafton i dag' : n === 1 ? '1 dag till julafton' : n + ' dagar till julafton'; },
     solN: function (n) { return n === 0 ? 'Vintersolståndet i dag' : n === 1 ? '1 dag till vintersolståndet' : n + ' dagar till vintersolståndet'; },
-    candles: function (n) { return n + ' av fyra ljus ' + (n === 1 ? 'är tänt' : 'är tända'); },
+    candles: function (n) { return ['Ett', 'Två', 'Tre', 'Fyra'][n - 1] + ' av fyra ljus ' + (n === 1 ? 'är tänt' : 'är tända'); },
     tl: 'Adventstiden', ord: ORD.map(function (o) { return o + ' advent'; }), luc: 'Lucia', sol: 'Vintersolståndet', eveL: 'Julafton', now: 'i dag',
     calH: 'Vretas <i>adventskalender</i>', calI: 'En lucka om dagen, 1–24 december. Bakom varje lucka finns en nattplansch i Haeckels anda ur Vretas samling.',
     locked: function (d) { return 'Öppnas ' + d + ' december'; }, door: function (n, t) { return 'Lucka ' + n + ': ' + t; }, doorL: function (n) { return 'Lucka ' + n + ', inte öppen än'; },
@@ -81,6 +83,9 @@
     band: ORD[lit - 1] + ' advent', bandOff: 'Advent', snowOn: 'Snö: på', snowOff: 'Snö: av',
     special: { 13: 'Lucia', 21: 'Vintersolståndet', 24: 'Julafton' }
   };
+
+  if (+today === +eve) { T.h1 = EN ? 'Christmas <i>Eve</i>' : '<i>Julafton</i>'; T.band = EN ? 'Christmas Eve' : 'Julafton'; }
+  function lead() { return +today === +eve ? T.eveLine : T.lines[lit - 1] + (lit < 4 ? ' ' + T.tail : ''); }
 
   /* luckorna: nyckel ur planscher.json (bara plåtar som finns i Haeckels anda) */
   var DOORS = ['vw_winter', 'vw_jan', 'vw_tits', 'vw_finches', 'vw_apples', 'vw_corvids', 'vw_owl', 'vw_ritual',
@@ -140,7 +145,7 @@
       var k = DOORS[n - 1], p = PL[k] || { t: '', f: k + '.jpg' }, sp = T.special[n] ? '<span class="sp">' + T.special[n] + '</span>' : '';
       if (n <= openUpTo) h += '<div role="listitem"><button type="button" class="ad-door open' + (n === openUpTo ? ' idag' : '') + '" data-n="' + n + '" aria-label="' + esc(T.door(n, p.t)) + '">' +
         '<img src="' + ROOT + 'pl/th/natt/' + p.f + '" alt="" loading="lazy" decoding="async" width="440" height="550"><span class="nr">' + n + '</span>' + sp + '</button></div>';
-      else h += '<div role="listitem"><span class="ad-door" aria-label="' + esc(T.doorL(n)) + '"><span class="nr">' + n + '</span>' + sp + '<span class="lk">' + T.locked(n) + '</span></span></div>';
+      else h += '<div role="listitem"><span class="ad-door"><span class="ad-sr">' + esc(T.doorL(n)) + '</span><span aria-hidden="true" class="nr">' + n + '</span>' + (sp ? sp.replace('<span class="sp">', '<span class="sp" aria-hidden="true">') : '') + '<span class="lk" aria-hidden="true">' + T.locked(n) + '</span></span></div>';
     }
     h += '</div>';
     if (!openUpTo) h = '<p class="ad-first">' + T.first + '</p>' + h;
@@ -162,7 +167,7 @@
         '<p class="ad-eyebrow">' + T.eyebrow + '</p>' +
         '<h1 class="ad-h1">' + T.h1 + '</h1>' +
         stake(lit, 'ad-stake') +
-        '<p class="ad-lead">' + T.lines[lit - 1] + ' ' + T.tail + '</p>' +
+        '<p class="ad-lead">' + lead() + '</p>' +
         '<p class="ad-chips">' + chips() + '</p>' +
         '<p class="ad-cta"><a class="ad-btn" href="#ad-kalender">' + T.open + '</a><button type="button" class="ad-btn ghost" data-close>' + T.skip + '</button></p>' +
       '</div></section>' +
@@ -181,7 +186,8 @@
       var b = e.target.closest('[data-back]'); if (b) { stang(); return; }
       var r = e.target.closest('[data-plansch]'); if (r) { e.preventDefault(); var href = r.getAttribute('href'); close(); location.hash = href.slice(1); }
     });
-    plate.addEventListener('keydown', function (e) {
+    document.addEventListener('keydown', function (e) {
+      if (!plate.classList.contains('open')) return;
       if (e.key === 'Escape') { e.preventDefault(); if (!$('.ad-lucka', plate).hidden) stang(); else close(); return; }
       if (e.key !== 'Tab') return;
       var root = $('.ad-lucka', plate).hidden ? plate : $('.ad-lucka', plate);
@@ -214,9 +220,10 @@
     document.documentElement.classList.add('advent-lock');
     requestAnimationFrame(function () { plate.classList.add('open'); });
     try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-    snow($('.ad-sno', plate), 110, function () { return plate && plate.classList.contains('open'); });
+    if (snowOn()) snow($('.ad-sno', plate), 110, function () { return snowOn() && plate && plate.classList.contains('open'); });
     setTimeout(function () { var s = $('.ad-skip', plate); if (s) s.focus({ preventScroll: true }); }, 60);
   }
+  function openKal() { open(); setTimeout(function () { var k = $('#ad-kalender', plate); if (k) k.scrollIntoView(); }, 80); }
   function close() {
     if (!plate) return;
     plate.classList.remove('open');
@@ -231,7 +238,7 @@
     cv.dataset.on = '1';
     var ctx = cv.getContext('2d'), W, H, dpr = Math.min(2, window.devicePixelRatio || 1), fl = [];
     function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    size(); window.addEventListener('resize', size);
+    size(); if (!cv._rs) { cv._rs = 1; window.addEventListener('resize', function () { if (cv.dataset.on) size(); }); }
     for (var i = 0; i < count; i++) fl.push({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 2.2, v: .25 + Math.random() * .7, w: Math.random() * 6.28 });
     var last = 0;
     (function tick(t) {
@@ -267,7 +274,7 @@
       (RM ? '' : '<button type="button" class="ad-band-s" aria-pressed="' + snowOn() + '">' + (snowOn() ? T.snowOn : T.snowOff) + '</button>') + '</div>';
     hdr.insertAdjacentElement('afterend', b);
     b.addEventListener('click', function (e) {
-      if (e.target.closest('[data-advent-open]')) { open(); return; }
+      if (e.target.closest('[data-advent-open]')) { openKal(); return; }
       var s = e.target.closest('.ad-band-s');
       if (s) {
         var on = !snowOn(); try { localStorage.setItem(SNO, on ? 'pa' : 'av'); } catch (x) {}
@@ -287,14 +294,14 @@
     sec.setAttribute('aria-label', T.dlg);
     sec.innerHTML = '<div class="ad-home-in"><div class="ad-home-t"><p class="ad-eyebrow">' + T.eyebrow + '</p>' +
       '<h2 class="ad-h1 ad-home-h">' + T.h1 + '</h2>' +
-      '<p class="ad-lead">' + T.lines[lit - 1] + ' ' + T.tail + '</p>' +
+      '<p class="ad-lead">' + lead() + '</p>' +
       '<p class="ad-chips">' + chips() + '</p>' +
       '<p class="ad-cta"><button type="button" class="ad-btn" data-advent-kal>' + T.open + '</button><button type="button" class="ad-btn ghost" data-advent-open>' + (EN ? 'Light the candles again' : 'Tänd ljusen igen') + '</button></p></div>' +
       stake(lit, 'ad-home-stake') + '</div>';
     m.insertBefore(sec, m.firstChild);
     sec.addEventListener('click', function (e) {
       if (e.target.closest('[data-advent-open]')) open();
-      if (e.target.closest('[data-advent-kal]')) { open(); setTimeout(function () { var k = $('#ad-kalender', plate); if (k) k.scrollIntoView(); }, 80); }
+      if (e.target.closest('[data-advent-kal]')) openKal();
     });
   }
 
@@ -303,8 +310,10 @@
   var wantOpen = location.hash === '#advent';
   if (wantOpen) history.replaceState(null, '', location.pathname + location.search);
   var seen = false; try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+  var atHome = !location.hash || location.hash === '#' || location.hash === '#innehall';
+  if (!wantOpen && !atHome) seen = true;   /* djuplänkar öppnar inte plattan */
   /* advent tar entréplattans plats under advent – entrén nås fortfarande från sidfoten */
-  if (!seen || wantOpen) { try { sessionStorage.setItem(ENTRE, '1'); } catch (e) {} }
+  try { sessionStorage.setItem(ENTRE, '1'); } catch (e) {}
   window.addEventListener('hashchange', function (e) {
     if (location.hash === '#advent') { history.replaceState(null, '', e.oldURL || location.pathname); open(); }
   });
