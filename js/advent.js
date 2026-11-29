@@ -274,7 +274,7 @@
       (RM ? '' : '<button type="button" class="ad-band-s" aria-pressed="' + snowOn() + '">' + (snowOn() ? T.snowOn : T.snowOff) + '</button>') + '</div>';
     hdr.insertAdjacentElement('afterend', b);
     b.addEventListener('click', function (e) {
-      if (e.target.closest('[data-advent-open]')) { openKal(); return; }
+      if (e.target.closest('[data-advent-open]')) { (window.oppnaAdventskalender || openKal)(); return; }
       var s = e.target.closest('.ad-band-s');
       if (s) {
         var on = !snowOn(); try { localStorage.setItem(SNO, on ? 'pa' : 'av'); } catch (x) {}
@@ -301,7 +301,7 @@
     m.insertBefore(sec, m.firstChild);
     sec.addEventListener('click', function (e) {
       if (e.target.closest('[data-advent-open]')) open();
-      if (e.target.closest('[data-advent-kal]')) openKal();
+      if (e.target.closest('[data-advent-kal]')) (window.oppnaAdventskalender || openKal)();
     });
   }
 
@@ -326,7 +326,8 @@
     if (m && window.MutationObserver) new MutationObserver(home).observe(m, { childList: true });
     home();
     if (snowOn()) siteSnowStart();
-    if (!seen || wantOpen) open();
+    /* Karavanens adventskalender (advent-ruta.js) öppnar sig själv; plattan nås via #advent och "Tänd ljusen igen" */
+    if (wantOpen || (!seen && !window.oppnaAdventskalender)) open();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.vretaAdvent = { open: open };
