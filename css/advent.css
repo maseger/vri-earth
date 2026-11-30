@@ -133,6 +133,7 @@ html.advent-tid .hdr{box-shadow:0 1px 0 rgba(230,182,90,.35)}
   .ad-mini{width:34px}
   .ad-logo{width:120px}
 }
+@media (max-width:379px){.ad-mini{display:none}.ad-band-in{gap:6px;padding-inline:10px}.ad-band-b,.ad-band-s{padding:0 9px}}
 @media (prefers-reduced-motion:reduce){
   .ad-flame,.ad-glow{animation:none}
   .advent,.advent.open{transition:none}
