@@ -1,4 +1,4 @@
-/* RÖRELSE – "Platsen andas", steg 1 (grunden).
+/* RÖRELSE – "Platsen andas", steg 1 (grunden) och steg 2 (djupet: lyktan, skikt, planscher, Årshjulet).
    Klassen .ror sätts på <html> av js/rorelse.js, och bara när besökaren inte har bett om
    minskad rörelse och inte har stängt av rörelsen i sidfoten. Utan skript, eller med
    minskad rörelse, syns allt innehåll direkt och ingenting rör sig.
@@ -56,7 +56,7 @@
 /* ---- Lyktan: ett varmt ljus som följer muspekaren och syns där sidan är mörk ---- */
 .ror-lykta { position: fixed; left: 0; top: 0; z-index: 60; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%;
   pointer-events: none; opacity: 0; transition: opacity .9s ease-out; will-change: transform; mix-blend-mode: screen;
-  background: radial-gradient(circle, rgba(230, 182, 90, .11) 0%, rgba(230, 182, 90, .05) 36%, rgba(230, 182, 90, 0) 68%); display: none; }
+  background: radial-gradient(circle, rgba(230, 182, 90, .135) 0%, rgba(230, 182, 90, .06) 36%, rgba(230, 182, 90, 0) 68%); display: none; }
 .ror .ror-lykta { display: block; }
 .ror .ror-lykta.pa { opacity: 1; }
 
@@ -66,17 +66,21 @@
 }
 
 /* ---- Årshjulet: månaderna tänds medsols, visaren vrider sig in till dagens datum ---- */
+/* släckt medan hjulet väntar utanför bild */
+.ror .aj-svg.ror-vila .aj-seg, .ror .aj-svg.ror-vila .aj-now { opacity: 0; }
 .ror .aj-svg.ror-vrid .aj-seg { animation: ror-seg .55s ease-out both; }
 @keyframes ror-seg { from { opacity: 0; } }
 .ror .aj-svg.ror-vrid .aj-now { transform-box: view-box; transform-origin: 320px 232px; animation: ror-visare 1.7s var(--ror-lugn) .35s both; }
 @keyframes ror-visare { from { transform: rotate(-150deg); opacity: 0; } 18% { opacity: 1; } to { transform: rotate(0deg); opacity: 1; } }
 
 /* ---- Planschen växer ut ur sin miniatyr ---- */
-::view-transition-group(ror-plansch) { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, .68, .2, 1); }
-::view-transition-old(ror-plansch), ::view-transition-new(ror-plansch) { animation-duration: .6s; height: 100%; object-fit: cover; }
+::view-transition-group(ror-plansch) { animation-duration: .45s; animation-timing-function: cubic-bezier(.22, .68, .2, 1); }
+::view-transition-old(ror-plansch), ::view-transition-new(ror-plansch) { animation-duration: .45s; height: 100%; object-fit: cover; }
 
 @media print { .ror .rv { transition: none !important; opacity: 1 !important; translate: none !important; }
   .ror #innehall, .ror #innehall h1 { animation: none !important; -webkit-mask-image: none !important; mask-image: none !important; opacity: 1 !important; }
-  .ror-ring { display: none !important; } .ror-linje, .ror-rad, .ror-lykta { display: none !important; } }
+  .ror-ring { display: none !important; }
+  .ror .opener .folio, .ror .opener .ak-side figure { translate: none !important; }
+  .ror .aj-svg .aj-seg, .ror .aj-svg .aj-now { opacity: 1 !important; animation: none !important; transform: none !important; } .ror-linje, .ror-rad, .ror-lykta { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .ror-linje, .ror-ring, .ror-lykta { display: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

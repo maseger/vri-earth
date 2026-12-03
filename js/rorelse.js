@@ -64,6 +64,7 @@
        (filter, sökfält, växlar) ska svara direkt och rörs inte. */
     if (Date.now() - roomAt > 1500) return;
     wheel(main);
+    if (!lager.length) collect(); /* rummet kan ha ritats efter rumsbytet (djuplänk, omladdning) */
     var list = [].slice.call(main.querySelectorAll(ITEMS)).concat([].slice.call(main.querySelectorAll(LOOSE)));
     for (var i = 0; i < list.length; i++) {
       var el = list[i];
@@ -183,16 +184,17 @@
   function wheel(main) {
     if (!hasIO) return;
     var svg = main.querySelector('.aj-svg'); if (!svg || svg.dataset.ror) return;
-    svg.dataset.ror = '1';
+    svg.dataset.ror = '1'; /* ligger kvar, så hjulet spelas en gång per ritning och inte om efter av och på */
+    svg.classList.add('ror-vila'); /* släckt redan innan det kommer i bild, så att det inte blinkar till */
     if (!ajIO) ajIO = new IntersectionObserver(function (es, ob) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return; ob.unobserve(e.target);
         var segs = e.target.querySelectorAll('.aj-seg');
         [].forEach.call(segs, function (g, i) { g.style.animationDelay = (i * 45) + 'ms'; });
-        e.target.classList.add('ror-vrid');
+        e.target.classList.add('ror-vrid'); e.target.classList.remove('ror-vila');
         setTimeout(function () { e.target.classList.remove('ror-vrid'); [].forEach.call(segs, function (g) { g.style.removeProperty('animation-delay'); }); }, 2400);
       });
-    }, { threshold: 0.35 });
+    }, { threshold: 0.2 });
     ajIO.observe(svg);
   }
 
@@ -212,7 +214,7 @@
     var clean = function () { vt = false; vtDone = null; [].forEach.call(document.querySelectorAll('[style*="view-transition-name"]'), function (el) { el.style.removeProperty('view-transition-name'); }); };
     try {
       var t = document.startViewTransition(function () {
-        return new Promise(function (res) { vtDone = res; img.style.removeProperty('view-transition-name'); location.hash = href; setTimeout(function () { if (vtDone === res) { vtDone = null; res(); } }, 1200); });
+        return new Promise(function (res) { vtDone = res; img.style.removeProperty('view-transition-name'); location.hash = href; setTimeout(function () { if (vtDone === res) { vtDone = null; res(); } }, 600); });
       });
       t.finished.then(clean, clean);
     } catch (x) { clean(); location.hash = href; }
@@ -233,6 +235,7 @@
     lager.forEach(function (el) { el.style.removeProperty('translate'); }); lager = [];
     if (lykta) lykta.classList.remove('pa');
     if (ajIO) { ajIO.disconnect(); ajIO = null; }
+    [].forEach.call(document.querySelectorAll('.aj-svg.ror-vila, .aj-svg.ror-vrid'), function (el) { el.classList.remove('ror-vila', 'ror-vrid'); });
   }
   function apply(viaKnapp) { if (!reduced() && !chosenOff()) start(viaKnapp); else stop(); button(); }
 
@@ -271,7 +274,7 @@
     }
     if (foot && 'MutationObserver' in window) new MutationObserver(function () { if (!foot.querySelector('.ror-rad')) button(); }).observe(foot, { childList: true });
     window.addEventListener('scroll', kick, { passive: true });
-    window.addEventListener('resize', kick, { passive: true });
+    window.addEventListener('resize', function () { collect(); kick(); }, { passive: true });
     if (mq) { var f = function () { apply(); }; if (mq.addEventListener) mq.addEventListener('change', f); else if (mq.addListener) mq.addListener(f); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
