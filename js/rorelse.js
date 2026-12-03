@@ -1,5 +1,5 @@
 /* RÖRELSE – "Platsen andas", steg 1 (grunden) på vri.earth.
-   Ett fristående lager: det läser sidan men ändrar ingen annan kod.
+   Ett fristående lager i egna filer. Det tar över sajtens tidigare lyft på korten (.pc, .hk).
    - Klassen .ror på <html> sätts bara när besökaren inte har bett om minskad rörelse
      och inte har stängt av rörelsen med knappen i sidfoten.
    - Det nya rummet tonar fram, och ljuset går upp över rubriken.
@@ -20,7 +20,13 @@
   function chosenOff() { try { return localStorage.getItem(KEY) === 'av'; } catch (e) { return false; } }
   var on = false, io = null, timer = 0, lastHash = null, raf = 0, linje = null;
 
-  if (window.CSS && CSS.registerProperty) root.classList.add('ror-p');
+  /* Ljuset över rubriken kräver en registrerad egenskap. Utan den hoppas svepet över. */
+  try {
+    if (window.CSS && CSS.registerProperty) {
+      try { CSS.registerProperty({ name: '--ror-l', syntax: '<percentage>', inherits: false, initialValue: '125%' }); } catch (e) { if (!(CSS.supports && CSS.supports('translate', '0 1px'))) throw e; }
+      root.classList.add('ror-p');
+    }
+  } catch (e) {}
 
   /* ------------------------------------------------------------ in i bild */
   /* Det som kommer in ett och ett. Behållare som har egna led lämnas, så att inget göms dubbelt. */
@@ -28,26 +34,26 @@
   var LOOSE = 'section > .wrap > *, .wrap > section > *, section > .eyebrow, section > h2, section > .lead';
   var CONT = '.grid, .walk, .herb, .twocol, .opener, .aj-g, .plate-solo, .hero, .wrap, section';
   var SKIP = '.layer, .sub-wrap, .sky, .ad-home, .ad-home *, .sky *, script, template, [hidden], dialog, dialog *';
-  var roomAt = 0;
+  var roomAt = 0, soft = false, byteT = 0, lastH1 = null;
 
   function done(el) { el.classList.remove('rv', 'in'); el.style.removeProperty('--rd'); }
   function show(el, delay) {
     if (delay) el.style.setProperty('--rd', delay + 'ms');
     el.classList.add('in');
-    setTimeout(function () { done(el); }, 1300 + (delay || 0));
+    setTimeout(function () { done(el); }, 1000 + (delay || 0));
   }
   function mkIO() {
-    return new IntersectionObserver(function (es) {
+    return new IntersectionObserver(function (es, ob) {
       var k = 0;
       es.forEach(function (e) {
         var el = e.target;
-        if (e.isIntersecting) { io.unobserve(el); show(el, Math.min(k++, 6) * 70); }
-        else if (e.boundingClientRect.bottom < 0) { io.unobserve(el); done(el); } /* redan förbi: visa utan rörelse */
+        if (e.isIntersecting) { ob.unobserve(el); show(el, Math.min(k++, 4) * 50); }
+        else if (e.boundingClientRect.bottom < 0) { ob.unobserve(el); done(el); } /* ovanför bild när det märks: visa utan rörelse */
       });
-    }, { rootMargin: '0px 0px -7% 0px', threshold: 0 });
+    }, { rootMargin: '0px 0px -3% 0px', threshold: 0 });
   }
   function scan() {
-    timer = 0;
+    timer = 0; var wasSoft = soft;
     var main = document.getElementById('innehall'); if (!on || !main || !io) return;
     /* Bara det som hör till själva rumsbytet kommer in i bild. Det som ritas om senare
        (filter, sökfält, växlar) ska svara direkt och rörs inte. */
@@ -55,15 +61,18 @@
     var list = [].slice.call(main.querySelectorAll(ITEMS)).concat([].slice.call(main.querySelectorAll(LOOSE)));
     for (var i = 0; i < list.length; i++) {
       var el = list[i];
-      if (el.dataset.rv || el.matches(SKIP) || el.matches(CONT)) continue;
-      if (el.querySelector('[data-rv]')) continue; /* har egna led som kommer in var för sig */
+      if (el.dataset.rv) continue;
+      if (el.matches(SKIP) || el.matches(CONT)) { el.dataset.rv = '0'; continue; }
+      if (el.querySelector('[data-rv="1"]')) continue; /* har egna led som kommer in var för sig */
       var p = el.parentElement, inner = false;     /* ligger i något som redan kommer in som en helhet */
-      while (p && p !== main) { if (p.dataset.rv) { inner = true; break; } p = p.parentElement; }
+      while (p && p !== main) { if (p.dataset.rv === '1') { inner = true; break; } p = p.parentElement; }
       if (inner) continue;
       var cs = getComputedStyle(el);
-      if (cs.position === 'fixed' || cs.position === 'sticky' || cs.display === 'none') continue;
+      if (cs.position === 'fixed' || cs.position === 'sticky' || cs.display === 'none') { el.dataset.rv = '0'; continue; }
+      if (soft && el.getBoundingClientRect().top < window.innerHeight) continue; /* påslaget mitt i ett rum: det som syns får stå kvar */
       el.dataset.rv = '1'; el.classList.add('rv'); io.observe(el);
     }
+    if (wasSoft) soft = false;
   }
   function queue() { if (!timer) timer = setTimeout(scan, 0); }
 
@@ -71,9 +80,12 @@
   function room(main) {
     if (location.hash === lastHash) return;
     var first = lastHash === null; lastHash = location.hash; roomAt = Date.now();
-    if (!on) return;
+    soft = false; clearTimeout(byteT);
+    /* Samma rubrik som nyss betyder en flik i samma rum: då står rummet kvar och bara det nya kommer in. */
+    var h = main.querySelector('h1'), ht = h ? h.textContent : '', same = !first && ht && ht === lastH1; lastH1 = ht;
+    if (!on || same) { main.classList.remove('ror-byte'); return; }
     main.classList.remove('ror-byte'); void main.offsetWidth; main.classList.add('ror-byte');
-    setTimeout(function () { if (location.hash === lastHash) main.classList.remove('ror-byte'); }, first ? 1600 : 1500);
+    byteT = setTimeout(function () { main.classList.remove('ror-byte'); }, first ? 1600 : 1500);
   }
 
   /* ------------------------------------------------------------ rullningen */
@@ -83,7 +95,13 @@
     var s = max > 40 ? Math.min(1, Math.max(0, (window.scrollY || 0) / max)) : 0;
     linje.style.setProperty('--ror-s', s.toFixed(4));
   }
-  function kick() { if (on && !raf) raf = requestAnimationFrame(line); }
+  /* Det som man har hoppat förbi (ankare, End, snabb rullning) ska inte ligga kvar dolt ovanför bilden. */
+  var restT = 0;
+  function rest() {
+    restT = 0; if (!io) return;
+    [].forEach.call(document.querySelectorAll('#innehall .rv:not(.in)'), function (el) { if (el.getBoundingClientRect().bottom < 0) { io.unobserve(el); done(el); } });
+  }
+  function kick() { if (!on) return; if (!raf) raf = requestAnimationFrame(line); clearTimeout(restT); restT = setTimeout(rest, 220); }
   function mountLine() {
     var hdr = document.getElementById('hdr') || document.querySelector('.hdr');
     if (!hdr || linje) return;
@@ -92,19 +110,29 @@
   }
 
   /* ------------------------------------------------------------ trycket */
-  document.addEventListener('pointerdown', function (e) {
-    if (!on || e.button > 0) return;
+  /* Ringen kommer vid ett riktigt tryck (click), inte när fingret bara börjar rulla. */
+  document.addEventListener('click', function (e) {
+    if (!on || !e.detail || (!e.clientX && !e.clientY)) return; /* tangentbord ger ingen ring */
     var t = e.target.closest && e.target.closest('a, button, summary, [role="button"], .chip, label');
     if (!t || t.disabled || t.closest('.ror-rad')) return;
     var r = document.createElement('i'); r.className = 'ror-ring'; r.setAttribute('aria-hidden', 'true');
     r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
     document.body.appendChild(r);
     setTimeout(function () { r.remove(); }, 950);
-  }, { passive: true });
+  }, true);
+
+  /* Filter, sökfält och väljare ska svara direkt: allt som ännu väntar på att komma in visas då utan rörelse. */
+  function flush() {
+    if (!io) return;
+    [].forEach.call(document.querySelectorAll('#innehall .rv:not(.in)'), function (el) { io.unobserve(el); done(el); });
+  }
+  document.addEventListener('input', function (e) { if (e.target.closest && e.target.closest('#innehall')) flush(); }, true);
+  document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('#innehall')) flush(); }, true);
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#innehall .chip, #innehall .filters button, #innehall .seg button')) flush(); }, true);
 
   /* ------------------------------------------------------------ av och på */
-  function start() {
-    if (on) return; on = true; root.classList.add('ror');
+  function start(viaKnapp) {
+    if (on) return; on = true; soft = !!viaKnapp; root.classList.add('ror');
     if (hasIO) { io = mkIO(); roomAt = Date.now(); queue(); }
     mountLine(); kick();
   }
@@ -113,9 +141,9 @@
     if (io) { io.disconnect(); io = null; }
     [].forEach.call(document.querySelectorAll('.rv'), done);
     [].forEach.call(document.querySelectorAll('[data-rv]'), function (el) { delete el.dataset.rv; });
-    var main = document.getElementById('innehall'); if (main) main.classList.remove('ror-byte');
+    clearTimeout(byteT); var main = document.getElementById('innehall'); if (main) main.classList.remove('ror-byte');
   }
-  function apply() { if (!reduced() && !chosenOff()) start(); else stop(); button(); }
+  function apply(viaKnapp) { if (!reduced() && !chosenOff()) start(viaKnapp); else stop(); button(); }
 
   /* Knappen i sidfoten. Sidfoten ritas om vid varje rumsbyte, så knappen sätts tillbaka då. */
   function button() {
@@ -128,13 +156,13 @@
       w.appendChild(rad);
     }
     var b = rad.firstChild;
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.textContent = on ? T.on : T.off;
+    b.textContent = on ? T.on : T.off; /* läget står i texten, så ingen aria-pressed som säger samma sak en gång till */
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.ror-knapp'); if (!b) return;
-    try { localStorage.setItem(KEY, on ? 'av' : 'pa'); } catch (x) {}
-    apply();
+    var till = !on; try { localStorage.setItem(KEY, till ? 'pa' : 'av'); } catch (x) {}
+    if (till && !reduced()) start(true); else stop();
+    button();
   });
 
   /* ------------------------------------------------------------ start */
@@ -144,9 +172,9 @@
     if (main && 'MutationObserver' in window) {
       new MutationObserver(function (ms) {
         for (var i = 0; i < ms.length; i++) if (ms[i].target === main && ms[i].addedNodes.length) { room(main); break; }
-        if (on) { queue(); kick(); }
+        if (on) { if (timer) { clearTimeout(timer); } scan(); kick(); } /* märk före nästa bildruta, så att inget hinner blinka till */
       }).observe(main, { childList: true, subtree: true });
-      if (main.children.length) { room(main); queue(); }
+      if (main.children.length) { room(main); scan(); }
     }
     if (foot && 'MutationObserver' in window) new MutationObserver(function () { if (!foot.querySelector('.ror-rad')) button(); }).observe(foot, { childList: true });
     window.addEventListener('scroll', kick, { passive: true });
