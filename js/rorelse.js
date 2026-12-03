@@ -53,7 +53,7 @@
     }, { rootMargin: '0px 0px -3% 0px', threshold: 0 });
   }
   function scan() {
-    timer = 0; var wasSoft = soft;
+    timer = 0;
     var main = document.getElementById('innehall'); if (!on || !main || !io) return;
     /* Bara det som hör till själva rumsbytet kommer in i bild. Det som ritas om senare
        (filter, sökfält, växlar) ska svara direkt och rörs inte. */
@@ -69,10 +69,9 @@
       if (inner) continue;
       var cs = getComputedStyle(el);
       if (cs.position === 'fixed' || cs.position === 'sticky' || cs.display === 'none') { el.dataset.rv = '0'; continue; }
-      if (soft && el.getBoundingClientRect().top < window.innerHeight) continue; /* påslaget mitt i ett rum: det som syns får stå kvar */
+      if (soft && el.getBoundingClientRect().top < window.innerHeight) continue; /* flik i samma rum, eller påslaget mitt i ett rum: det som syns får stå kvar */
       el.dataset.rv = '1'; el.classList.add('rv'); io.observe(el);
     }
-    if (wasSoft) soft = false;
   }
   function queue() { if (!timer) timer = setTimeout(scan, 0); }
 
@@ -83,6 +82,7 @@
     soft = false; clearTimeout(byteT);
     /* Samma rubrik som nyss betyder en flik i samma rum: då står rummet kvar och bara det nya kommer in. */
     var h = main.querySelector('h1'), ht = h ? h.textContent : '', same = !first && ht && ht === lastH1; lastH1 = ht;
+    soft = !!same;
     if (!on || same) { main.classList.remove('ror-byte'); return; }
     main.classList.remove('ror-byte'); void main.offsetWidth; main.classList.add('ror-byte');
     byteT = setTimeout(function () { main.classList.remove('ror-byte'); }, first ? 1600 : 1500);
@@ -172,6 +172,7 @@
     if (main && 'MutationObserver' in window) {
       new MutationObserver(function (ms) {
         for (var i = 0; i < ms.length; i++) if (ms[i].target === main && ms[i].addedNodes.length) { room(main); break; }
+        if (!lastH1) { var h1 = main.querySelector('h1'); if (h1) lastH1 = h1.textContent; } /* rubriken kan komma efter första märkningen */
         if (on) { if (timer) { clearTimeout(timer); } scan(); kick(); } /* märk före nästa bildruta, så att inget hinner blinka till */
       }).observe(main, { childList: true, subtree: true });
       if (main.children.length) { room(main); scan(); }

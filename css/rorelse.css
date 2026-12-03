@@ -51,7 +51,7 @@
 .ror-knapp:hover { opacity: 1; }
 .ror-knapp:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
-@media print { .ror .rv:not(.in) { opacity: 1 !important; translate: none !important; }
+@media print { .ror .rv { transition: none !important; opacity: 1 !important; translate: none !important; }
   .ror #innehall, .ror #innehall h1 { animation: none !important; -webkit-mask-image: none !important; mask-image: none !important; opacity: 1 !important; }
   .ror-ring { display: none !important; } .ror-linje, .ror-rad { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .ror-linje, .ror-ring { display: none !important; } }
