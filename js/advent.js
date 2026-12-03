@@ -41,11 +41,13 @@
   var T = EN ? {
     dlg: 'Advent at Vreta Solglänta', skip: 'Enter the site', close: 'Close',
     eyebrow: 'Vreta Solglänta · Advent ' + Y,
-    h1: ORD[lit - 1] + ' Sunday <i>of Advent</i>',
+    h1: isSunday ? ORD[lit - 1] + ' Sunday <i>of Advent</i>' : ORD[lit - 1] + ' week <i>of Advent</i>',
     lines: [
-      'Advent begins today, and with it a new church year. In the glade the first candle is lit, in the middle of the darkest weeks of the year.',
+      isSunday ? 'Advent begins today, and with it a new church year. In the glade the first candle is lit, in the middle of the darkest weeks of the year.'
+               : 'Advent has begun, and with it a new church year. In the glade the first candle is burning, in the middle of the darkest weeks of the year.',
       'Two candles are burning. The days keep getting shorter, and the light grows indoors, one candle at a time.',
-      luciaOn3 ? 'This year it falls on Lucia Day: three candles in the holder and a crown of light in the dark.' : 'Three candles are burning, and Lucia Day is near.',
+      isSunday && luciaOn3 ? 'This year it falls on Lucia Day: three candles in the holder and a crown of light in the dark.'
+        : +today === +lucia ? 'Three candles are burning, and today is Lucia Day.' : today < lucia ? 'Three candles are burning, and Lucia Day is near.' : 'Three candles are burning. Lucia has carried her crown of light through the dark.',
       toSol > 1 ? 'All four candles are burning. The year turns at the winter solstice in ' + toSol + ' days, and Christmas is near.' : toSol === 1 ? 'All four candles are burning. The year turns at the winter solstice tomorrow, and Christmas is near.' : toSol === 0 ? 'All four candles are burning. Tonight the year turns at the winter solstice, and Christmas is near.' : 'All four candles are burning. The year has turned, and Christmas is near.'
     ],
     eveLine: 'All four candles are burning, and tonight it is Christmas. A peaceful Christmas from all of us at Vreta Solglänta.',
@@ -58,16 +60,18 @@
     locked: function (d) { return 'Opens ' + d + ' December'; }, door: function (n, t) { return 'Door ' + n + ': ' + t; }, doorL: function (n) { return 'Door ' + n + ', not open yet'; },
     first: 'The first door opens on 1 December. Until then the first candle is burning.',
     read: 'Read about the plate', back: 'Back to the calendar', cal: 'Advent calendar', open: 'Open the Advent calendar',
-    band: ORD[lit - 1] + ' Sunday of Advent', bandOff: 'Advent', snowOn: 'Snow: on', snowOff: 'Snow: off',
+    band: isSunday ? ORD[lit - 1] + ' Sunday of Advent' : ORD[lit - 1] + ' week of Advent', bandOff: 'Advent', snowOn: 'Snow: on', snowOff: 'Snow: off',
     special: { 13: 'Lucia Day', 21: 'Winter solstice', 24: 'Christmas Eve' }
   } : {
     dlg: 'Advent på Vreta Solglänta', skip: 'Till platsen', close: 'Stäng',
     eyebrow: 'Vreta Solglänta · advent ' + Y,
-    h1: ORD[lit - 1] + ' <i>advent</i>',
+    h1: isSunday ? ORD[lit - 1] + ' <i>advent</i>' : ORD[lit - 1] + ' <i>adventsveckan</i>',
     lines: [
-      'I dag börjar advent och ett nytt kyrkoår. I gläntan tänds det första ljuset, mitt i årets mörkaste veckor.',
+      isSunday ? 'I dag börjar advent och ett nytt kyrkoår. I gläntan tänds det första ljuset, mitt i årets mörkaste veckor.'
+               : 'Advent har börjat, och med den ett nytt kyrkoår. I gläntan brinner det första ljuset, mitt i årets mörkaste veckor.',
       'Två ljus brinner i staken. Dagarna blir allt kortare, och ljuset växer inomhus, ett ljus i taget.',
-      luciaOn3 ? 'I år sammanfaller den med lucia: tre ljus i staken och en ljuskrona i mörkret.' : 'Tre ljus brinner i staken, och lucia är nära.',
+      isSunday && luciaOn3 ? 'I år sammanfaller den med lucia: tre ljus i staken och en ljuskrona i mörkret.'
+        : +today === +lucia ? 'Tre ljus brinner i staken, och i dag är det lucia.' : today < lucia ? 'Tre ljus brinner i staken, och lucia är nära.' : 'Tre ljus brinner i staken. Lucia har gått med sin ljuskrona genom mörkret.',
       toSol > 1 ? 'Alla fyra ljus brinner. Om ' + toSol + ' dagar vänder året vid vintersolståndet, och julen är nära.' : toSol === 1 ? 'Alla fyra ljus brinner. I morgon vänder året vid vintersolståndet, och julen är nära.' : toSol === 0 ? 'Alla fyra ljus brinner. I kväll vänder året vid vintersolståndet, och julen är nära.' : 'Alla fyra ljus brinner. Året har vänt, och julen är nära.'
     ],
     eveLine: 'Alla fyra ljus brinner, och i kväll är det jul. God jul önskar vi på Vreta Solglänta.',
@@ -80,7 +84,7 @@
     locked: function (d) { return 'Öppnas ' + d + ' december'; }, door: function (n, t) { return 'Lucka ' + n + ': ' + t; }, doorL: function (n) { return 'Lucka ' + n + ', inte öppen än'; },
     first: 'Första luckan öppnas den 1 december. Till dess brinner det första ljuset.',
     read: 'Läs om planschen', back: 'Tillbaka till kalendern', cal: 'Adventskalendern', open: 'Öppna adventskalendern',
-    band: ORD[lit - 1] + ' advent', bandOff: 'Advent', snowOn: 'Snö: på', snowOff: 'Snö: av',
+    band: isSunday ? ORD[lit - 1] + ' advent' : ORD[lit - 1] + ' adventsveckan', bandOff: 'Advent', snowOn: 'Snö: på', snowOff: 'Snö: av',
     special: { 13: 'Lucia', 21: 'Vintersolståndet', 24: 'Julafton' }
   };
 
@@ -268,7 +272,7 @@
     var hdr = document.getElementById('hdr'); if (!hdr || document.getElementById('advent-band')) return;
     var b = document.createElement('div'); b.id = 'advent-band'; b.className = 'ad-band';
     b.innerHTML = '<div class="ad-band-in">' + stake(lit, 'ad-mini') +
-      '<span class="ad-band-t"><strong><span class="lg">' + T.band + '</span><span class="sh">' + (EN && +today !== +eve ? 'Advent ' + lit : T.band) + '</span></strong><span class="sep" aria-hidden="true">·</span><span>' + T.eveN(toEve) + '</span></span>' +
+      '<span class="ad-band-t"><strong><span class="lg">' + T.band + '</span><span class="sh">' + (+today !== +eve && (EN || !isSunday) ? 'Advent ' + lit : T.band) + '</span></strong><span class="sep" aria-hidden="true">·</span><span>' + T.eveN(toEve) + '</span></span>' +
       '<span class="ad-band-sp"></span>' +
       '<button type="button" class="ad-band-b" data-advent-open><span class="lg">' + T.cal + ' <span aria-hidden="true">→</span></span><span class="sh">' + (EN ? 'Calendar' : 'Kalendern') + '</span></button>' +
       (RM ? '' : '<button type="button" class="ad-band-s" aria-pressed="' + snowOn() + '">' + (snowOn() ? T.snowOn : T.snowOff) + '</button>') + '</div>';
