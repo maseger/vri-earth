@@ -45,17 +45,17 @@
   function show(el, delay) {
     if (delay) el.style.setProperty('--rd', delay + 'ms');
     el.classList.add('in');
-    setTimeout(function () { done(el); }, 1000 + (delay || 0));
+    setTimeout(function () { done(el); }, 1500 + (delay || 0));
   }
   function mkIO() {
     return new IntersectionObserver(function (es, ob) {
       var k = 0;
       es.forEach(function (e) {
         var el = e.target;
-        if (e.isIntersecting) { ob.unobserve(el); show(el, Math.min(k++, 4) * 50); }
+        if (e.isIntersecting) { ob.unobserve(el); show(el, Math.min(k++, 5) * 90); }
         else if (e.boundingClientRect.bottom < 0) { ob.unobserve(el); done(el); } /* ovanför bild när det märks: visa utan rörelse */
       });
-    }, { rootMargin: '0px 0px -3% 0px', threshold: 0 });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0 } /* börjar först när innehållet kommit en bit in på skärmen */);
   }
   function scan() {
     timer = 0;
@@ -93,7 +93,7 @@
     collect();
     if (!on || same || vt) { main.classList.remove('ror-byte'); return; }
     main.classList.remove('ror-byte'); void main.offsetWidth; main.classList.add('ror-byte');
-    byteT = setTimeout(function () { main.classList.remove('ror-byte'); }, first ? 1600 : 1500);
+    byteT = setTimeout(function () { main.classList.remove('ror-byte'); }, 2500);
   }
 
   /* ------------------------------------------------------------ rullningen */
@@ -108,7 +108,13 @@
   var restT = 0;
   function rest() {
     restT = 0; if (!io) return;
-    [].forEach.call(document.querySelectorAll('#innehall .rv:not(.in)'), function (el) { if (el.getBoundingClientRect().bottom < 0) { io.unobserve(el); done(el); } });
+    /* Längst ner på sidan kan det sista aldrig nå startlinjen: då kommer det in ändå. */
+    var vh = window.innerHeight, end = window.scrollY + vh >= document.documentElement.scrollHeight - 4, k = 0;
+    [].forEach.call(document.querySelectorAll('#innehall .rv:not(.in)'), function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < 0) { io.unobserve(el); done(el); }
+      else if (end && r.top < vh) { io.unobserve(el); show(el, Math.min(k++, 5) * 90); }
+    });
   }
   function kick() { if (!on) return; if (!raf) raf = requestAnimationFrame(line); clearTimeout(restT); restT = setTimeout(rest, 220); }
   function mountLine() {
@@ -190,11 +196,11 @@
       es.forEach(function (e) {
         if (!e.isIntersecting) return; ob.unobserve(e.target);
         var segs = e.target.querySelectorAll('.aj-seg');
-        [].forEach.call(segs, function (g, i) { g.style.animationDelay = (i * 45) + 'ms'; });
+        [].forEach.call(segs, function (g, i) { g.style.animationDelay = (i * 90) + 'ms'; });
         e.target.classList.add('ror-vrid'); e.target.classList.remove('ror-vila');
-        setTimeout(function () { e.target.classList.remove('ror-vrid'); [].forEach.call(segs, function (g) { g.style.removeProperty('animation-delay'); }); }, 2400);
+        setTimeout(function () { e.target.classList.remove('ror-vrid'); [].forEach.call(segs, function (g) { g.style.removeProperty('animation-delay'); }); }, 4200);
       });
-    }, { threshold: 0.2 });
+    }, { rootMargin: '0px 0px -25% 0px', threshold: 0.3 }); /* tänds när hjulet till stor del är i bild */
     ajIO.observe(svg);
   }
 
