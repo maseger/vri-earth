@@ -104,19 +104,26 @@
     linje.style.setProperty('--ror-s', s.toFixed(4));
     layers();
   }
-  /* Det som man har hoppat förbi (ankare, End, snabb rullning) ska inte ligga kvar dolt ovanför bilden. */
+  /* Körs en kort stund efter att rullningen stannat. Det man har hoppat förbi (ankare, End, snabb rullning)
+     ska inte ligga kvar dolt ovanför bilden. */
   var restT = 0;
   function rest() {
     restT = 0; if (!io) return;
-    /* Längst ner på sidan kan det sista aldrig nå startlinjen: då kommer det in ändå. */
-    var vh = window.innerHeight, end = window.scrollY + vh >= document.documentElement.scrollHeight - 4, k = 0;
+    /* Startlinjen gäller medan man rullar. När rullningen stannat kommer allt som redan ligger i bild in ändå:
+       första skärmens nederkant, det sista på sidan och det man stannat mitt i. */
+    var vh = window.innerHeight, k = 0;
     [].forEach.call(document.querySelectorAll('#innehall .rv:not(.in)'), function (el) {
       var r = el.getBoundingClientRect();
       if (r.bottom < 0) { io.unobserve(el); done(el); }
-      else if (end && r.top < vh) { io.unobserve(el); show(el, Math.min(k++, 5) * 90); }
+      else if (r.top < vh && r.bottom > 0) { io.unobserve(el); show(el, Math.min(k++, 5) * 90); }
+    });
+    /* Samma sak för Årshjulet: står det synligt till en dryg tredjedel när rullningen stannat, tänds det. */
+    [].forEach.call(document.querySelectorAll('.aj-svg.ror-vila'), function (svg) {
+      var r = svg.getBoundingClientRect(), syn = (Math.min(vh, r.bottom) - Math.max(0, r.top)) / (r.height || 1);
+      if (syn >= 0.35) { if (ajIO) ajIO.unobserve(svg); tand(svg); }
     });
   }
-  function kick() { if (!on) return; if (!raf) raf = requestAnimationFrame(line); clearTimeout(restT); restT = setTimeout(rest, 220); }
+  function kick() { if (!on) return; if (!raf) raf = requestAnimationFrame(line); clearTimeout(restT); restT = setTimeout(rest, 260); }
   function mountLine() {
     var hdr = document.getElementById('hdr') || document.querySelector('.hdr');
     if (!hdr || linje) return;
@@ -133,7 +140,7 @@
     var r = document.createElement('i'); r.className = 'ror-ring'; r.setAttribute('aria-hidden', 'true');
     r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
     document.body.appendChild(r);
-    setTimeout(function () { r.remove(); }, 950);
+    setTimeout(function () { r.remove(); }, 1400);
   }, true);
 
   /* Filter, sökfält och väljare ska svara direkt: allt som ännu väntar på att komma in visas då utan rörelse. */
@@ -187,19 +194,20 @@
 
   /* ---- Årshjulet: månaderna tänds medsols, och visaren vrider sig in till dagens datum. */
   var ajIO = null;
+  function tand(svg) {
+    if (!svg.classList.contains('ror-vila')) return;
+    var segs = svg.querySelectorAll('.aj-seg');
+    [].forEach.call(segs, function (g, i) { g.style.animationDelay = (i * 90) + 'ms'; });
+    svg.classList.add('ror-vrid'); svg.classList.remove('ror-vila');
+    setTimeout(function () { svg.classList.remove('ror-vrid'); [].forEach.call(segs, function (g) { g.style.removeProperty('animation-delay'); }); }, 4200);
+  }
   function wheel(main) {
     if (!hasIO) return;
     var svg = main.querySelector('.aj-svg'); if (!svg || svg.dataset.ror) return;
     svg.dataset.ror = '1'; /* ligger kvar, så hjulet spelas en gång per ritning och inte om efter av och på */
     svg.classList.add('ror-vila'); /* släckt redan innan det kommer i bild, så att det inte blinkar till */
     if (!ajIO) ajIO = new IntersectionObserver(function (es, ob) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return; ob.unobserve(e.target);
-        var segs = e.target.querySelectorAll('.aj-seg');
-        [].forEach.call(segs, function (g, i) { g.style.animationDelay = (i * 90) + 'ms'; });
-        e.target.classList.add('ror-vrid'); e.target.classList.remove('ror-vila');
-        setTimeout(function () { e.target.classList.remove('ror-vrid'); [].forEach.call(segs, function (g) { g.style.removeProperty('animation-delay'); }); }, 4200);
-      });
+      es.forEach(function (e) { if (e.isIntersecting) { ob.unobserve(e.target); tand(e.target); } });
     }, { rootMargin: '0px 0px -25% 0px', threshold: 0.3 }); /* tänds när hjulet till stor del är i bild */
     ajIO.observe(svg);
   }
