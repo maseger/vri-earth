@@ -563,6 +563,7 @@ details summary{cursor:pointer;font:600 15px/22px var(--sans);color:var(--text-h
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://vri.earth/#org", "name": "Vreta Solglänta", "alternateName": "Vreta Regenerative Initiative", "url": "https://vri.earth/", "email": "hej@vri.earth", "logo": "https://vri.earth/img/vreta-mark.svg"}, {"@type": "Place", "@id": "https://vri.earth/#place", "name": "Vreta Solglänta", "description": "En regenerativ plats i en sluten skogsglänta utanför Uppsala, med skogsträdgård, odling, återbruk och verkstäder.", "address": {"@type": "PostalAddress", "addressLocality": "Uppsala", "addressRegion": "Uppsala län", "addressCountry": "SE"}}, {"@type": "WebSite", "@id": "https://vri.earth/#site", "url": "https://vri.earth/", "name": "Vreta Solglänta", "inLanguage": "sv", "publisher": {"@id": "https://vri.earth/#org"}}]}</script>
 <link rel="stylesheet" href="css/arshjul.css"><!-- ÅRSHJUL -->
+<link rel="stylesheet" href="css/glob.css"><!-- RELATIONSKLOTET -->
 <link rel="stylesheet" href="css/entre.css"><!-- ENTRÉ -->
 <link rel="stylesheet" href="css/advent.css"><!-- ADVENT -->
 <link rel="stylesheet" href="css/rorelse.css"><!-- RÖRELSE -->
@@ -606,6 +607,7 @@ details summary{cursor:pointer;font:600 15px/22px var(--sans);color:var(--text-h
   <div class="spine-list" id="spinelist"></div>
 </div></div>
 <script src="js/arshjul.js"></script><!-- ÅRSHJUL -->
+<script src="js/glob.js"></script><!-- RELATIONSKLOTET -->
 <script src="js/advent-ruta.js"></script><!-- ADVENT: Karavanens kalender -->
 <script src="js/advent.js"></script><!-- ADVENT -->
 <script src="js/entre.js"></script><!-- ENTRÉ -->
@@ -1248,7 +1250,10 @@ async function vHome() {
   /* ÅRSHJUL START */
   const arshjul = window.Arshjul ? Arshjul.html({ lang: 'sv', kalender: K, today: p, washVars, seasons: SE, icsFile, hogtider: hogtidLista(), href: ym => '#kalenderaret-' + ym }) : `<hr class="rule">`;
   /* ÅRSHJUL SLUT */
-  return sky + hero + arshjul + places + walk + mark + sam + besok;
+  /* RELATIONSKLOTET START */
+  const klot = window.Relationsklot ? Relationsklot.html({ lang: 'sv', src: 'data/relationer.json' }) : '';
+  /* RELATIONSKLOTET SLUT */
+  return sky + hero + arshjul + klot + places + walk + mark + sam + besok;
 }
 function station(id, i) {
   const b = BK[id], w = WALKTXT[id];
