@@ -12,36 +12,36 @@
   'use strict';
   var T = {
     sv: {
-      k: 'Relationerna', h: 'Allt på platsen hänger ihop',
-      p: 'Varje punkt är något som finns i böckerna om Vreta. Varje båge är en mening där två saker nämns tillsammans. Snurra på klotet och välj en punkt.',
+      k: 'Relationerna', h: 'Platsens väv',
+      p: 'Varje punkt är något som finns i böckerna om Vreta. En båge betyder att två saker nämns i samma mening. Ju fler meningar, desto tjockare båge. Snurra på klotet och välj en punkt.',
       q: 'Ett ekosystem är inte starkt för att det har många arter, utan för att arterna har många relationer.', qc: 'Caféet och Shopen, kap. 11',
       s1: 'punkter', s2: 'slag', s3: 'bågar',
-      hint: 'Dra för att snurra. Välj en punkt för att se vad den hör ihop med.',
+      hint: 'Dra för att snurra. Välj en punkt för att se vad den nämns tillsammans med.', q1: '”', q2: '”', filt: 'Visa ett slag', las: 'Läs meningarna', cap: function (n) { return n === 1 ? 'nämns tillsammans med en sak' : 'nämns tillsammans med ' + n + ' saker'; }, capr: function (n) { return n + ' saker nämns mest här'; },
       pause: 'Stanna klotet', play: 'Låt klotet snurra', reset: 'Visa hela klotet',
       list: 'Alla punkter som lista', alla: 'Alla',
       canvas: 'Ett klot med platsens rum, platser, liv, material, mat, himmel och högtider som punkter, sammanbundna med bågar. Samma innehåll finns som lista under klotet.',
       men: function (n) { return n === 1 ? 'Nämns i en mening' : 'Nämns i ' + n + ' meningar'; },
-      hem: 'Hör mest hemma i', hor: 'Hör ihop med', ur: 'Ur', saker: 'Här hör hemma', ga: 'Gå till rummet',
+      hem: 'Nämns mest i', hor: 'Nämns tillsammans med', ur: 'Ur', saker: 'Nämns mest här', ga: 'Gå till rummet',
       ggr: function (n) { return n === 1 ? 'en mening' : n + ' meningar'; },
       fel: 'Klotet kunde inte laddas. Prova att ladda om sidan.', valj: 'Välj en punkt på klotet eller i listan.'
     },
     en: {
-      k: 'The relations', h: 'Everything here is connected',
-      p: 'Each point is something found in the books about Vreta. Each arc is a sentence where two things are named together. Spin the globe and choose a point.',
-      q: 'An ecosystem is not strong because it has many species, but because the species have many relations.', qc: 'The Café and Shop, ch. 11',
+      k: 'The relations', h: 'The weave of the place',
+      p: 'Each point is something found in the books about Vreta. An arc means two things are named in the same sentence. The more sentences, the thicker the arc. Spin the globe and choose a point.',
+      q: 'An ecosystem is not strong because it has many species, but because the species have many relationships.', qc: 'The Café and the Shop, ch. 11',
       s1: 'points', s2: 'kinds', s3: 'arcs',
-      hint: 'Drag to spin. Choose a point to see what it belongs with.',
+      hint: 'Drag to spin. Choose a point to see what it is named together with.', q1: '“', q2: '”', filt: 'Show one kind', las: 'Read the sentences', cap: function (n) { return n === 1 ? 'named together with one thing' : 'named together with ' + n + ' things'; }, capr: function (n) { return n + ' things are named mostly here'; },
       pause: 'Stop the globe', play: 'Let the globe spin', reset: 'Show the whole globe',
       list: 'All points as a list', alla: 'All',
       canvas: 'A globe with the rooms, places, life, materials, food, sky and feasts of the place as points, joined by arcs. The same content is available as a list below the globe.',
       men: function (n) { return n === 1 ? 'Named in one sentence' : 'Named in ' + n + ' sentences'; },
-      hem: 'Mostly at home in', hor: 'Belongs with', ur: 'From', saker: 'At home here', ga: 'Go to the room',
+      hem: 'Named mostly in', hor: 'Named together with', ur: 'From', saker: 'Named mostly here', ga: 'Go to the room',
       ggr: function (n) { return n === 1 ? 'one sentence' : n + ' sentences'; },
       fel: 'The globe could not be loaded. Try reloading the page.', valj: 'Choose a point on the globe or in the list.'
     }
   };
   /* färger ur sajtens palett, valda för nattskog som botten */
-  var COL = { rum: '#E6B65A', plats: '#E8836F', liv: '#9DB07E', material: '#C9A27E', mat: '#EFE6D6', himmel: '#9FC0C3', hogtid: '#B596B1' };
+  var COL = { rum: '#E6B65A', plats: '#E8836F', liv: '#9DB07E', material: '#A2724D', mat: '#EFE6D6', himmel: '#9FC0C3', hogtid: '#B596B1' };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   function html(o) {
@@ -51,11 +51,11 @@
       '<div class="rg-txt"><span class="eyebrow">' + L.k + '</span><h2 id="rg-h">' + L.h + '</h2><p>' + L.p + '</p>' +
       '</div>' +
       '<div class="rg-filt"><ul class="rg-stat" aria-hidden="true"></ul>' +
-      '<div class="rg-chips" role="group" aria-label="' + L.s2 + '"></div></div>' +
+      '<div class="rg-chips" role="group" aria-label="' + L.filt + '"></div></div>' +
       '<div class="rg-stage"><canvas class="rg-cv" role="img" aria-label="' + esc(L.canvas) + '"></canvas>' +
-      '<p class="rg-hint">' + L.hint + '</p>' +
+      '<p class="rg-hint">' + L.hint + '</p><p class="rg-cap" hidden></p>' +
       '<div class="rg-ctl"><button type="button" class="chip rg-spin" aria-pressed="false">' + L.pause + '</button><button type="button" class="chip rg-reset" hidden>' + L.reset + '</button></div></div>' +
-      '<div class="rg-pane" aria-live="polite"><blockquote class="quote rg-motto">”' + L.q + '”<cite>' + L.qc + '</cite></blockquote></div>' +
+      '<div class="rg-pane" tabindex="-1"><blockquote class="quote rg-motto">' + L.q1 + L.q + L.q2 + '<cite>' + L.qc + '</cite></blockquote></div>' +
       '<details class="rg-list"><summary>' + L.list + '</summary><div class="rg-list-in"></div></details>' +
       '</div></section>';
   }
@@ -79,7 +79,7 @@
     var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
     function still() { var av = false; try { av = localStorage.getItem('vreta:rorelse') === 'av'; } catch (e) { } return mq.matches || av; }
     var calm = still(), calmT = 0;
-    var pulses = [];
+    var pulses = [], lastDraw = 0, draws = 0;
 
     function size() {
       var b = cv.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -200,7 +200,7 @@
     function frame(now) {
       raf = 0; if (dead) return; if (!cv.isConnected) { destroy(); return; }
       var dt = Math.min(64, now - (last || now)); last = now;
-      if (now - calmT > 900) { calmT = now; var c = still(); if (c !== calm) { calm = c; dirty = true; } }
+      if (now - calmT > 900) { calmT = now; var c = still(); if (c !== calm) { calm = c; dirty = true; ctl(); } }
       if (intro < 1) { if (calm) intro = 1; else { if (!t0) t0 = now; intro = Math.min(1, (now - t0) / 2600); } dirty = true; }
       if (tgt) {
         var dy = tgt[0] - yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); var dp = tgt[1] - pitch, sp = calm ? 1 : Math.min(1, dt / 260);
@@ -209,8 +209,9 @@
         yaw += vy * dt; pitch += vp * dt; var fr = Math.pow(0.9965, dt); vy *= fr; vp *= fr; dirty = true;
       } else if (spin && !calm && sel < 0 && now - lastTouch > 2400 && intro >= 1) { yaw += dt * 0.00011; dirty = true; }
       if (pitch > 1.15) pitch = 1.15; if (pitch < -1.15) pitch = -1.15;
+      var busy = drag || tgt || intro < 1 || Math.abs(vy) > 0.00002 || Math.abs(vp) > 0.00002;
       if (!calm && intro >= 1) dirty = true; /* pulser och andning */
-      if (dirty && vis) { draw(now); dirty = false; }
+      if (dirty && vis && (busy || now - lastDraw >= 31)) { draw(now); dirty = false; lastDraw = now; draws++; }
       if (vis) raf = requestAnimationFrame(frame);
     }
     function kick() { dirty = true; if (!raf && vis && !dead) raf = requestAnimationFrame(frame); }
@@ -218,9 +219,12 @@
     /* ------------------------------------------------------------ val och panel */
     var pane = sec.querySelector('.rg-pane'), motto = pane.innerHTML, resetBtn = sec.querySelector('.rg-reset'), spinBtn = sec.querySelector('.rg-spin');
     function gname(g) { for (var i = 0; i < grp.length; i++) if (grp[i][0] === g) return grp[i][1]; return ''; }
+    var cap = sec.querySelector('.rg-cap'), hint = sec.querySelector('.rg-hint');
+    function ctl() { spinBtn.hidden = calm || sel >= 0; }
     function select(i, viaList) {
+      var hadFocus = sec.contains(document.activeElement) && document.activeElement !== document.body;
       sel = i; pulses.length = 0; lastTouch = performance.now();
-      if (i < 0) { pane.innerHTML = motto; resetBtn.hidden = true; tgt = null; kick(); return; }
+      if (i < 0) { pane.innerHTML = motto; cap.hidden = true; cap.innerHTML = ''; hint.hidden = false; tgt = null; ctl(); if (hadFocus) { if (!spinBtn.hidden) spinBtn.focus(); else pane.focus(); } resetBtn.hidden = true; kick(); return; }
       var n = N[i], p = n.p, ty = Math.atan2(-p[0], p[2]), zz = Math.sqrt(p[0] * p[0] + p[2] * p[2]), tp = Math.max(-1.1, Math.min(1.1, Math.atan2(p[1], zz) - 0.12));
       tgt = [ty, tp]; vy = vp = 0; resetBtn.hidden = false;
       var h = '<span class="eyebrow"><i class="rg-dot" style="background:' + COL[n.g] + '"></i>' + esc(gname(n.g)) + '</span><h3 tabindex="-1">' + esc(n.t) + '</h3>';
@@ -231,12 +235,14 @@
         h += '<p class="rg-meta">' + L.men(n.c) + (n.h && rum[n.h] ? ' · ' + L.hem + ' <a href="#' + esc(n.h) + '">' + esc(rum[n.h]) + '</a>' : '') + '</p>';
         if (n.nb.length) {
           h += '<p class="rg-sub">' + L.hor + '</p><ul class="rg-rel">';
-          n.nb.forEach(function (x) { var e = E[x[1]], m = N[x[0]]; h += '<li><button type="button" class="chip" data-rg="' + x[0] + '"><i class="rg-dot" style="background:' + COL[m.g] + '"></i>' + esc(m.t) + '</button><span class="rg-w">' + L.ggr(e[2]) + '</span>' + (e[3] ? '<blockquote>”' + esc(e[3]) + '”<cite>' + L.ur + ' <a href="#' + esc(e[4]) + '">' + esc(rum[e[4]] || '') + '</a></cite></blockquote>' : '') + '</li>'; });
+          n.nb.forEach(function (x) { var e = E[x[1]], m = N[x[0]]; h += '<li><button type="button" class="chip" data-rg="' + x[0] + '"><i class="rg-dot" style="background:' + COL[m.g] + '"></i>' + esc(m.t) + '</button><span class="rg-w">' + L.ggr(e[2]) + '</span>' + (e[3] ? '<blockquote>' + L.q1 + esc(e[3]) + L.q2 + '<cite>' + L.ur + ' <a href="#' + esc(e[4]) + '">' + esc(rum[e[4]] || '') + '</a></cite></blockquote>' : '') + '</li>'; });
           h += '</ul>';
         }
       }
       pane.innerHTML = h;
-      if (viaList) { var hd = pane.querySelector('h3'); if (hd) hd.focus({ preventScroll: false }); }
+      cap.innerHTML = '<i class="rg-dot" style="background:' + COL[n.g] + '"></i><b>' + esc(n.t) + '</b> <span>' + (n.g === 'rum' ? L.capr(n.kids.length) : L.cap(n.nb.length)) + '</span> <button type="button" class="chip rg-jump">' + L.las + ' ↓</button>';
+      cap.hidden = false; hint.hidden = true; ctl();
+      if (viaList) { var hd = pane.querySelector('h3'); if (hd) hd.focus({ preventScroll: viaList === 2 }); }
       kick();
     }
     function setFilt(g) { filt = g; sec.querySelectorAll('.rg-chips .chip').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.g || '') === (g || ''))); }); if (sel >= 0) select(-1); else kick(); }
@@ -260,13 +266,14 @@
       if (!drag) { if (e.pointerType === 'mouse') { var p = xy(e), h = pick(p[0], p[1]); if (h !== hov) { hov = h; cv.style.cursor = h >= 0 ? 'pointer' : 'grab'; kick(); } } return; }
       var dx = e.clientX - drag.x, dy = e.clientY - drag.y, now = performance.now(), dt = Math.max(1, now - drag.t);
       if (Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) > 6) drag.moved = true;
-      var s = 2.6 / W; yaw += dx * s; pitch += dy * s; vy = dx * s / dt; vp = dy * s / dt; drag.x = e.clientX; drag.y = e.clientY; drag.t = now; lastTouch = now; kick();
+      var s = 2.6 / W, tch = e.pointerType === 'touch'; yaw += dx * s; vy = dx * s / dt; if (!tch) { pitch += dy * s; vp = dy * s / dt; } else vp = 0; drag.x = e.clientX; drag.y = e.clientY; drag.t = now; lastTouch = now; kick();
     });
-    function up(e) { if (!drag) return; var d = drag; drag = null; lastTouch = performance.now(); if (!d.moved) { vy = vp = 0; var i = pick(d.p[0], d.p[1]); if (i >= 0) select(i === sel ? -1 : i); else if (sel >= 0) select(-1); } else if (performance.now() - d.t > 90) { vy = vp = 0; } if (calm) vy = vp = 0; kick(); }
-    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', function () { drag = null; });
+    function up(e) { if (!drag) return; var d = drag; drag = null; lastTouch = performance.now(); if (!d.moved) { vy = vp = 0; var i = pick(d.p[0], d.p[1]); if (i >= 0) { select(i === sel ? -1 : i); if (sel >= 0) { var cb = cap.getBoundingClientRect(), over = cb.bottom - (window.innerHeight - 76); if (over > 0) window.scrollBy({ top: over, behavior: calm ? 'auto' : 'smooth' }); } } else if (sel >= 0) select(-1); } else if (performance.now() - d.t > 90) { vy = vp = 0; } if (calm) vy = vp = 0; kick(); }
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', function () { drag = null; vy = vp = 0; });
     cv.addEventListener('pointerleave', function () { if (hov >= 0) { hov = -1; kick(); } });
     sec.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-rg]'); if (b) { select(+b.dataset.rg, !!b.dataset.list); if (b.dataset.list) sec.querySelector('.rg-stage').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); return; }
+      var b = e.target.closest('[data-rg]'); if (b) { select(+b.dataset.rg, b.dataset.list ? 1 : 2); return; }
+      if (e.target.closest('.rg-jump')) { var hd = pane.querySelector('h3'); pane.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); if (hd) hd.focus({ preventScroll: true }); return; }
       b = e.target.closest('.rg-chips .chip'); if (b) { setFilt(b.dataset.g || null); return; }
       if (e.target.closest('.rg-reset')) { select(-1); return; }
       if (e.target.closest('.rg-spin')) { spin = !spin; spinBtn.setAttribute('aria-pressed', String(!spin)); spinBtn.textContent = spin ? L.pause : L.play; kick(); }
@@ -278,9 +285,9 @@
     function onVis() { if (!document.hidden) { last = 0; kick(); } } document.addEventListener('visibilitychange', onVis);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(kick);
     function destroy() { dead = true; if (ro) ro.disconnect(); if (io) io.disconnect(); document.removeEventListener('visibilitychange', onVis); if (raf) cancelAnimationFrame(raf); }
-    size(); kick();
+    ctl(); size(); kick();
     /* för tester */
-    cv._rg = { select: select, state: function () { return { sel: sel, intro: intro, yaw: yaw, pitch: pitch, calm: calm, n: N.length, e: E.length }; }, find: function (id) { return idx[id]; } };
+    cv._rg = { select: select, state: function () { return { sel: sel, intro: intro, yaw: yaw, pitch: pitch, calm: calm, draws: draws, n: N.length, e: E.length }; }, find: function (id) { return idx[id]; } };
   }
 
   var cache = {};

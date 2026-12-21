@@ -1,3 +1,4 @@
+# Direction, Ideas, text and design by MS, editing and generation by AI.
 import json,re,os
 def walk(o,p=()):
     if isinstance(o,str):

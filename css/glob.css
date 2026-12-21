@@ -1,7 +1,7 @@
 /* RELATIONSKLOTET START – platsens relationer som ett klot (js/glob.js).
    Direction, Ideas, text and design by MS, editing and generation by AI.
    Ytan är alltid nattskog (.skymning), så att punkterna lyser lika dag och natt. */
-.rg{background:#14261F;color:#EFE6D6;padding-block:64px;overflow:hidden;position:relative}
+.rg{background:#14261F;color:#EFE6D6;padding-block:64px;overflow-x:clip;position:relative}
 .rg::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 40%,rgba(31,53,44,.9),rgba(20,38,31,0) 70%);pointer-events:none}
 .rg-g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"txt stage" "filt stage" "pane stage" "list list";grid-template-rows:auto auto 1fr auto;gap:8px 48px;align-items:start}
 .rg-txt{grid-area:txt}
@@ -23,6 +23,12 @@
 .rg-dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%}
 .rg-cv{display:block;width:100%;max-width:640px;aspect-ratio:1/1;margin-inline:auto;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .rg-cv:active{cursor:grabbing}
+.rg-cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:4px auto 0;padding-inline:16px;font:400 14px/20px var(--sans);color:#B9B0A1;text-align:center}
+.rg p.rg-cap{color:#B9B0A1}
+.rg-cap b{font-weight:600;color:#EFE6D6}
+.rg-cap[hidden]{display:none}
+.rg-pane:focus{outline:none}
+.rg-pane{scroll-margin-top:calc(var(--hdr) + 16px)}
 .rg-hint{margin:4px auto 0;max-width:44ch;text-align:center;font:400 13px/20px var(--sans);color:#B9B0A1}
 .rg p.rg-hint{color:#B9B0A1}
 .rg-ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
@@ -42,7 +48,7 @@
 .rg-w{font:400 13px/18px var(--sans);color:#B9B0A1}
 .rg-rel blockquote{grid-column:1/-1;margin:0;padding-left:14px;border-left:2px solid rgba(230,182,90,.55);font:italic 400 17px/1.45 var(--serif);color:#EFE6D6}
 .rg-rel cite{display:block;margin-top:4px;font:400 13px/20px var(--sans);font-style:normal;color:#B9B0A1}
-.rg-list{margin-top:36px;border-top:1px solid #34493E;padding-top:16px}
+.rg-list{margin-top:36px;position:relative;z-index:1;background:#14261F;border-top:1px solid #34493E;padding-top:16px}
 .rg-list summary{cursor:pointer;font:600 15px/24px var(--sans);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
 .rg-list summary::-webkit-details-marker{display:none}
 .rg-list summary::before{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid #B9B0A1;border-radius:50%;font:400 16px/1 var(--sans)}

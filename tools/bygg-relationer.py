@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Direction, Ideas, text and design by MS, editing and generation by AI.
 """Bygger data/relationer.json och data/en/relationer.json ur sajtens egna texter.
 En relation = en mening i böckernas text på sajten där två saker nämns tillsammans.
 Kör från repo-roten: python3 tools/bygg-relationer.py"""
@@ -20,18 +21,18 @@ V=[
 ('langbordet','plats','Långbordet','The long table',r'långbord',r'long table'),
 ('elden','plats','Elden','The fire',r'\beld(en|ens)\b|eldstad',r'\bfire\b|fireplace|hearth'),
 ('komposten','plats','Komposten','The compost',r'kompost',r'compost'),
-('drivbanken','plats','Drivbänken','The hotbed',r'drivbänk',r'hotbed|hot bed'),
+('drivbanken','plats','Drivbänken','The cold frame',r'drivbänk',r'cold frames?'),
 ('stenmuren','plats','Stenmuren','The stone wall',r'stenmur',r'stone wall'),
 ('grodor','liv','Grodor','Frogs',r'\bgrod(a|an|or|orna)\b',r'\bfrogs?\b'),
 ('snoken','liv','Snoken','The grass snake',r'\bsnok',r'grass snake'),
 ('faglar','liv','Fåglar','Birds',r'\bfåg(el|eln|lar|larna)\b',r'\bbirds?\b'),
 ('trollslandor','liv','Trollsländor','Dragonflies',r'trollsländ',r'dragonfl'),
-('fjarilar','liv','Fjärilar','Butterflies',r'fjäril',r'butterfl'),
+('fjarilar','liv','Fjärilar','Butterflies',r'fjäril',r'butterfl|\bmoths?\b|tortoiseshell'),
 ('humlor','liv','Humlor och bin','Bumblebees and bees',r'\bhuml(a|an|or|orna)\b|\bbin(a|as)?\b',r'bumblebee|\bbees?\b'),
 ('igelkotten','liv','Igelkotten','The hedgehog',r'igelkott',r'hedgehog'),
 ('fladdermoss','liv','Fladdermöss','Bats',r'fladderm',r'\bbats?\b'),
 ('svamp','liv','Svamp','Fungi',r'\bsvamp',r'fung|mushroom'),
-('applen','liv','Äppelträden','The apple trees',r'\bäpp(le|el|len)',r'\bapples?\b'),
+('applen','liv','Äpplena','The apples',r'\bäpp(le|el|len)',r'\bapples?\b'),
 ('eken','liv','Eken','The oak',r'\bek(en|ens|ar|arna)\b',r'\boaks?\b'),
 ('hassel','liv','Hassel','Hazel',r'\bhassel',r'\bhazel'),
 ('vass','liv','Vassen','The reeds',r'\bvass(en|ens)\b',r'\breeds?\b'),
@@ -48,7 +49,7 @@ V=[
 ('lera','material','Leran','The clay',r'\bler(a|an|ans)\b',r'\bclay\b'),
 ('ull','material','Ullen','The wool',r'\bull(en|ens)?\b',r'\bwool\b'),
 ('ved','material','Veden','The firewood',r'\bved(en|ens)?\b',r'firewood|\blogs\b'),
-('keramik','material','Keramiken','The ceramics',r'keramik',r'ceramic|pottery'),
+('keramik','material','Keramiken','The ceramics',r'keramik',r'ceramic|pottery|\bkiln'),
 ('snickeri','material','Snickeriet','The joinery',r'snickeri',r'joinery|carpentry|woodwork'),
 ('vav','material','Väven','The weaving',r'\bväv',r'\bweav|\bloom\b'),
 ('smedjan','material','Smedjan','The forge',r'smedj',r'\bforge\b|smithy'),
@@ -75,35 +76,45 @@ V=[
 ('gaster','hogtid','Gästerna','The guests',r'\bgäst(er|erna|en)?\b',r'\bguests?\b'),
 ]
 RUM=[('solglanta','Solglänta','Solglänta'),('verkstaderna','Verkstäderna','The Workshops'),('motesplatsen','Mötesplatsen','The Meeting Place'),
-('koken','Köken','The Kitchens'),('boendet','Boendet','Staying'),('cafeet-och-shopen','Caféet och Shopen','The Café and Shop'),
-('odlingen','Odlingen','The Growing'),('verktygen','Verktygen','The Tools'),('andligheten','Andligheten','Spirituality'),
-('kalenderaret','Kalenderåret','The Calendar Year'),('arets-andetag','Årets andetag','The Breath of the Year')]
+('koken','Köken','The Kitchens'),('boendet','Boendet','Accommodation'),('cafeet-och-shopen','Caféet och Shopen','The Café and the Shop'),
+('odlingen','Odlingen','The Garden'),('verktygen','Verktygen','The Tools'),('andligheten','Andligheten','The Spirit'),
+('kalenderaret','Kalenderåret','The Calendar Year'),('arets-andetag','Årets andetag','The Year’s Breath')]
 def rum_of(path):
     f=path[0]
     if f=='rum': return {'cafeet':'cafeet-och-shopen'}.get(path[1],path[1])
     return {'koken':'koken','kalender':'kalenderaret','andetag':'arets-andetag','verktygen':'verktygen'}[f]
 def meningar(s): return [m.strip() for m in re.split(r'(?<=[.!?…”"])\s+(?=[A-ZÅÄÖ”"“])',s) if m.strip()]
+# meningar som inte handlar om platsen eller där ordet betyder något annat
+UTE=re.compile(r'lingam|aymara|sött år|på jorden\b|jordens (halv)?skugga|varv runt solen|morgonstjärn|julgran|blek gäst|Svampmånen',re.I)
+SVAG=re.compile(r'^(?:(?i:den|det|de|där|sedan|då|här|it|they|there|then)\b|[a-zåäö])')
 def bygg(report=False):
     sv=korpus('sv'); en=korpus('en')
     rx={v[0]:(re.compile(v[4],re.I),re.compile(v[5],re.I)) for v in V}
     cnt=collections.Counter(); rumcnt=collections.defaultdict(collections.Counter)
-    pair=collections.defaultdict(list)
+    pair=collections.defaultdict(list); sett=set(); settpar=set()
     for path,txt in sv.items():
-        r=rum_of(path)
+        r=rum_of(path); ens=meningar(en.get(path,''))
         for si,m in enumerate(meningar(txt)):
+            if UTE.search(m): continue
             hit=[i for i,(a,b) in rx.items() if a.search(m)]
-            for i in hit: cnt[i]+=1; rumcnt[i][r]+=1
-            if 40<=len(m)<=230:
+            if m not in sett:
+                sett.add(m)
+                for i in hit: cnt[i]+=1; rumcnt[i][r]+=1
+            if 40<=len(m)<=230 and len(hit)>1 and m not in settpar:
+                settpar.add(m)
                 for x in range(len(hit)):
                     for y in range(x+1,len(hit)):
-                        pair[tuple(sorted((hit[x],hit[y])))].append((path,si,m,r))
+                        a,b=hit[x],hit[y]
+                        e=[q for q in ens if rx[a][1].search(q) and rx[b][1].search(q) and 40<=len(q)<=260 and not UTE.search(q)]
+                        if not e: continue
+                        pair[tuple(sorted((a,b)))].append((path,si,m,r,sorted(e,key=lambda q:abs(len(q)-len(m)))[0]))
     return sv,en,rx,cnt,rumcnt,pair
 if __name__=='__main__':
     sv,en,rx,cnt,rumcnt,pair=bygg()
     if '--stat' in sys.argv:
         for v in V: print(v[0],cnt[v[0]],dict(rumcnt[v[0]].most_common(3)), sum(1 for p in pair if v[0] in p))
         print(len(pair),'par'); 
-        for p,l in sorted(pair.items(),key=lambda x:-len(x[1]))[:40]: print(p,len(l))
+        pass
         encnt={v[0]:sum(1 for t in en.values() if rx[v[0]][1].search(t)) for v in V}
         print({k:v for k,v in encnt.items() if v<3})
 
@@ -117,7 +128,7 @@ def valj(cnt,rumcnt,pair):
     cand=sorted(((len(l),p) for p,l in pair.items() if p[0] in ids and p[1] in ids),key=lambda x:(-x[0],x[1]))
     for w,(a,b) in cand:
         if w<2: break
-        if deg[a]>=6 or deg[b]>=6: continue
+        if (deg[a]>=6 and deg[b]>=6) or deg[a]>=9 or deg[b]>=9: continue
         edges.append((a,b,w)); deg[a]+=1; deg[b]+=1
     for w,(a,b) in cand:
         if w>=2: continue
@@ -150,7 +161,7 @@ def layout(nodes,edges,seed=7):
 ANV=collections.Counter()
 def basta(l):
     def score(x):
-        path,si,m,r=x; s=abs(len(m)-120)+400*ANV[m]
+        path,si,m,r,q=x; s=abs(len(m)-120)+400*ANV[m]+(1000 if SVAG.search(m) else 0)
         if r in('kalenderaret','arets-andetag'): s+=25
         return s
     return sorted(l,key=score)[0]
@@ -179,16 +190,9 @@ def main():
             else: N.append({'id':k,'g':vd[k][1],'t':vd[k][2+li],'c':cnt[k],'p':p,'h':hem[k]})
         Eo=[]
         for a,b,w in edges:
-            path,si,m,r=val[(a,b)]
+            path,si,m,r,qe=val[(a,b)]
             q=m
-            if lang=='en':
-                q=None; t=en.get(path)
-                if t:
-                    ms=meningar(t); ra,rb=rx[a][1],rx[b][1]
-                    both=[x for x in ms if ra.search(x) and rb.search(x) and len(x)<=260]
-                    if both: q=sorted(both,key=lambda x:abs(len(x)-120))[0]
-                    elif len(ms)==len(meningar(sv[path])) and len(ms[si])<=260 and (ra.search(ms[si]) or rb.search(ms[si])): q=ms[si]
-                if q is None: miss+=1
+            if lang=='en': q=qe
             Eo.append([ix[a],ix[b],w,q,r] if q else [ix[a],ix[b],w,None,r])
         out={'grp':[[g[0],g[1+li]] for g in GRP if any(n['g']==g[0] for n in N)],'rum':{r[0]:r[1+li] for r in RUM},'n':N,'e':Eo}
         fp=('data/' if lang=='sv' else 'data/en/')+'relationer.json'
