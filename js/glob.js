@@ -64,6 +64,7 @@
   function Globe(sec, D) {
     var L = T[sec.dataset.lang] || T.sv, cv = sec.querySelector('.rg-cv'), ctx = cv.getContext('2d');
     var N = D.n, E = D.e, grp = D.grp, rum = D.rum;
+    var START = [0.6, 0.28];
     var idx = {}; N.forEach(function (n, i) { idx[n.id] = i; n.nb = []; n.kids = []; });
     E.forEach(function (e, i) { N[e[0]].nb.push([e[1], i]); N[e[1]].nb.push([e[0], i]); });
     N.forEach(function (n, i) { if (n.h != null && idx[n.h] != null) N[idx[n.h]].kids.push(i); });
@@ -71,6 +72,7 @@
     /* startläge för inflygningen: brus runt klotet */
     var rnd = (function (s) { return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; })(4711);
     N.forEach(function (n) { var a = rnd() * 6.283, b = Math.acos(2 * rnd() - 1), r = 1.7 + rnd() * 1.3; n.s = [r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a)]; n.d = rnd() * 0.35; });
+    (function () { var best = 0, bi = -1; N.forEach(function (n, i) { if (n.nb.length > best) { best = n.nb.length; bi = i; } }); if (bi >= 0) { var p = N[bi].p; START = [Math.atan2(-p[0], p[2]) - 0.3, Math.max(-0.6, Math.min(0.6, Math.atan2(p[1], Math.sqrt(p[0] * p[0] + p[2] * p[2])) - 0.1))]; } })();
     var maxc = 1; N.forEach(function (n) { if (n.g !== 'rum' && n.c > maxc) maxc = n.c; });
     N.forEach(function (n) { n.r = n.g === 'rum' ? 7.5 : 3.6 + 6.2 * Math.sqrt(n.c / maxc); });
 
@@ -78,6 +80,7 @@
     var tgt = null, intro = 0, t0 = 0, last = 0, lastTouch = 0, spin = true, vis = false, dirty = true, raf = 0, dead = false;
     var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
     function still() { var av = false; try { av = localStorage.getItem('vreta:rorelse') === 'av'; } catch (e) { } return mq.matches || av; }
+    yaw = START[0]; pitch = START[1];
     var calm = still(), calmT = 0;
     var pulses = [], lastDraw = 0, draws = 0, ms = 0;
 
@@ -137,7 +140,7 @@
           var a0 = P[e[0]], b0 = P[e[1]]; if (a0[3] < 0 && b0[3] < 0 && !hi) continue;
           if ((a0[0] < -40 && b0[0] < -40) || (a0[0] > W + 40 && b0[0] > W + 40) || (a0[1] < -40 && b0[1] < -40) || (a0[1] > H + 40 && b0[1] > H + 40)) continue;
           var wq = e[2] >= 8 ? 2 : e[2] >= 3 ? 1 : 0, w = WQ[wq] * (hi ? 1.7 : 1) * (zoom > 1 ? Math.min(1.5, 0.5 + zoom / 2) : 1);
-          var af = base * 0.82, ab = base * 0.2, pp = pts(N[e[0]].p, N[e[1]].p, 1, ak, hi ? 20 : 10), kf = wq + (hi ? 'h' + Math.round(base * 10) : on ? 'o' : 'x') + Math.round(fl * 4);
+          var af = base * 0.82, ab = base * 0.2, pp = pts(N[e[0]].p, N[e[1]].p, 1, ak, hi ? 14 : 10), kf = wq + (hi ? 'h' + Math.round(base * 10) : on ? 'o' : 'x') + Math.round(fl * 4);
           for (s = 1; s < pp.length; s++) { var fr = pp[s][3] + pp[s - 1][3] > 0; if (!fr && ((!hi && th < 4.5) || ab < 0.012)) continue; put(B, kf + (fr ? 'f' : 'b'), 'rgba(230,182,90,' + (fr ? af : ab) + ')', w, pp[s - 1], pp[s]); }
         }
         stroke(B);
@@ -206,7 +209,7 @@
       } else if (Math.abs(vy) > 0.00002 || Math.abs(vp) > 0.00002) {
         yaw += vy * dt; pitch += vp * dt; var fr = Math.pow(0.9965, dt); vy *= fr; vp *= fr; dirty = true;
       } else if (spin && !calm && sel < 0 && now - lastTouch > 2400 && intro >= 1) { yaw += dt * 0.00011; dirty = true; }
-      if (Math.abs(zt - zoom) > 0.0015) { zoom += (zt - zoom) * (calm ? 1 : Math.min(1, dt / 160)); cv.style.backgroundSize = (zoom * 100) + '% ' + (zoom * 100) + '%'; dirty = true; var zb = sec.querySelectorAll('.rg-z'); zb[0].disabled = zt <= ZMIN + 0.001; zb[1].disabled = zt >= ZMAX - 0.001; }
+      if (Math.abs(zt - zoom) > 0.0015) { zoom += (zt - zoom) * (calm ? 1 : Math.min(1, dt / 160)); cv.style.backgroundSize = (zoom * 100) + '% ' + (zoom * 100) + '%'; dirty = true; var zb = sec.querySelectorAll('.rg-z'); zb[0].setAttribute('aria-disabled', String(zt <= ZMIN + 0.001)); zb[1].setAttribute('aria-disabled', String(zt >= ZMAX - 0.001)); }
       if (pitch > 1.15) pitch = 1.15; if (pitch < -1.15) pitch = -1.15;
       var busy = drag || tgt || intro < 1 || Math.abs(zt - zoom) > 0.0015 || Math.abs(vy) > 0.00002 || Math.abs(vp) > 0.00002;
       if (!calm && intro >= 1) dirty = true; /* pulser och andning */
@@ -286,6 +289,7 @@
       if (e.target.closest('.rg-reset')) { select(-1); return; }
       if (e.target.closest('.rg-spin')) { spin = !spin; spinBtn.setAttribute('aria-pressed', String(!spin)); spinBtn.textContent = spin ? L.pause : L.play; kick(); }
     });
+    sec.addEventListener('toggle', function (e) { var d = e.target; if (d && d.classList && d.classList.contains('rg-fler') && d.open) { var f = d.querySelector('.rg-rel .chip'); if (f) f.focus(); } }, true);
     sec.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sel >= 0) { select(-1); } });
 
     var ro = 'ResizeObserver' in window ? new ResizeObserver(function () { size(); kick(); }) : null; if (ro) ro.observe(cv); else window.addEventListener('resize', size);

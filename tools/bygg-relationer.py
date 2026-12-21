@@ -85,7 +85,7 @@ def rum_of(path):
     return {'koken':'koken','kalender':'kalenderaret','andetag':'arets-andetag','verktygen':'verktygen'}[f]
 def meningar(s): return [m.strip() for m in re.split(r'(?<=[.!?…”"])\s+(?=[A-ZÅÄÖ”"“])',s) if m.strip()]
 # meningar som inte handlar om platsen eller där ordet betyder något annat
-UTE=re.compile(r'lingam|aymara|sött år|på jorden\b|jordens (halv)?skugga|varv runt solen|morgonstjärn|julgran|blek gäst|Svampmånen',re.I)
+UTE=re.compile(r'lingam|aymara|sött år|Andern|the Andes|Todos Santos|Kina\b|China|kinesisk|Chinese|julstjärn|Christmas star|stjärnfall|shooting star|folktro|folk belief|folklore|mytolog|mytholog|Amazonas|the Amazon|på jorden\b|jordens (halv)?skugga|varv runt solen|morgonstjärn|julgran|blek gäst|Svampmånen',re.I)
 SVAG=re.compile(r'^(?:(?i:den|det|de|där|sedan|då|här|it|they|there|then)\b|[a-zåäö])')
 def bygg(report=False):
     sv=korpus('sv'); en=korpus('en')
