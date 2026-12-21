@@ -3,12 +3,13 @@
    Ytan är alltid nattskog (.skymning), så att punkterna lyser lika dag och natt. */
 .rg{background:#14261F;color:#EFE6D6;padding-block:64px;overflow-x:clip;position:relative}
 .rg::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 40%,rgba(31,53,44,.9),rgba(20,38,31,0) 70%);pointer-events:none}
-.rg-g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"txt stage" "filt stage" "pane stage" "list list";grid-template-rows:auto auto 1fr auto;gap:8px 48px;align-items:start}
+.rg-g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"txt stage" "filt stage" "pane stage";grid-template-rows:auto auto 1fr;gap:8px 48px;align-items:start}
 .rg-txt{grid-area:txt}
 .rg-filt{grid-area:filt}
-.rg-stage{grid-area:stage;min-width:0;position:sticky;top:calc(var(--hdr) + 12px)}
+.rg-stage{grid-area:stage;min-width:0;align-self:start}
+@media (min-width:1180px){.rg-stage{position:sticky;top:calc(var(--hdr) + 12px)}}
+.rg-lw{position:relative}
 .rg-pane{grid-area:pane;min-width:0}
-.rg-list{grid-area:list}
 .rg h2,.rg h3{color:#EFE6D6}
 .rg p{color:#EFE6D6}
 .rg a{color:#E6B65A}
@@ -21,7 +22,7 @@
 .rg .chip[aria-pressed="true"]{background:#EFE6D6;color:#14261F;border-color:#EFE6D6}
 .rg :focus-visible{outline-color:#E6B65A;box-shadow:0 0 0 4px rgba(20,38,31,.85)}
 .rg-dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%}
-.rg-cv{display:block;width:100%;max-width:640px;aspect-ratio:1/1;margin-inline:auto;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.rg-cv{background:radial-gradient(circle closest-side at 50% 50%,rgba(239,230,214,0) 76.6%,rgba(239,230,214,.16) 77.1%,rgba(239,230,214,.16) 77.5%,rgba(239,230,214,0) 78%),radial-gradient(circle closest-side at 41% 39%,rgba(52,73,62,.55) 0,rgba(52,73,62,0) 60%),radial-gradient(circle closest-side at 50% 50%,rgba(15,30,24,.5) 0,rgba(15,30,24,.5) 77.3%,rgba(159,192,195,.07) 77.6%,rgba(230,182,90,.04) 90%,rgba(20,38,31,0) 100%);display:block;width:100%;max-width:640px;aspect-ratio:1/1;margin-inline:auto;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .rg-cv:active{cursor:grabbing}
 .rg-cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:4px auto 0;padding-inline:16px;font:400 14px/20px var(--sans);color:#B9B0A1;text-align:center}
 .rg p.rg-cap{color:#B9B0A1}
@@ -48,7 +49,7 @@
 .rg-w{font:400 13px/18px var(--sans);color:#B9B0A1}
 .rg-rel blockquote{grid-column:1/-1;margin:0;padding-left:14px;border-left:2px solid rgba(230,182,90,.55);font:italic 400 17px/1.45 var(--serif);color:#EFE6D6}
 .rg-rel cite{display:block;margin-top:4px;font:400 13px/20px var(--sans);font-style:normal;color:#B9B0A1}
-.rg-list{margin-top:36px;position:relative;z-index:1;background:#14261F;border-top:1px solid #34493E;padding-top:16px}
+.rg-list{margin-top:36px;border-top:1px solid #34493E;padding-top:16px}
 .rg-list summary{cursor:pointer;font:600 15px/24px var(--sans);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
 .rg-list summary::-webkit-details-marker{display:none}
 .rg-list summary::before{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid #B9B0A1;border-radius:50%;font:400 16px/1 var(--sans)}
@@ -57,7 +58,7 @@
 .rg-fel .rg-cv,.rg-fel .rg-ctl{display:none}
 @media (max-width:900px){
   .rg{padding-block:48px}
-  .rg-g{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "stage" "pane" "filt" "list";grid-template-rows:none;gap:8px}
+  .rg-g{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "stage" "pane" "filt";grid-template-rows:none;gap:8px}
   .rg-filt{margin-top:24px;padding-top:8px;border-top:1px solid #34493E}
   .rg-stat{justify-content:center;margin-top:20px}
   .rg-chips{justify-content:center;gap:6px}
