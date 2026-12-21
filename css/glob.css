@@ -22,8 +22,14 @@
 .rg .chip[aria-pressed="true"]{background:#EFE6D6;color:#14261F;border-color:#EFE6D6}
 .rg :focus-visible{outline-color:#E6B65A;box-shadow:0 0 0 4px rgba(20,38,31,.85)}
 .rg-dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%}
-.rg-cv{background:radial-gradient(circle closest-side at 50% 50%,rgba(239,230,214,0) 76.6%,rgba(239,230,214,.16) 77.1%,rgba(239,230,214,.16) 77.5%,rgba(239,230,214,0) 78%),radial-gradient(circle closest-side at 41% 39%,rgba(52,73,62,.55) 0,rgba(52,73,62,0) 60%),radial-gradient(circle closest-side at 50% 50%,rgba(15,30,24,.5) 0,rgba(15,30,24,.5) 77.3%,rgba(159,192,195,.07) 77.6%,rgba(230,182,90,.04) 90%,rgba(20,38,31,0) 100%);display:block;width:100%;max-width:640px;aspect-ratio:1/1;margin-inline:auto;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.rg-cv{background-repeat:no-repeat;background-position:center;background-size:100% 100%;background-image:radial-gradient(circle closest-side at 50% 50%,rgba(239,230,214,0) 76.6%,rgba(239,230,214,.16) 77.1%,rgba(239,230,214,.16) 77.5%,rgba(239,230,214,0) 78%),radial-gradient(circle closest-side at 41% 39%,rgba(52,73,62,.55) 0,rgba(52,73,62,0) 60%),radial-gradient(circle closest-side at 50% 50%,rgba(15,30,24,.5) 0,rgba(15,30,24,.5) 77.3%,rgba(159,192,195,.07) 77.6%,rgba(230,182,90,.04) 90%,rgba(20,38,31,0) 100%);display:block;width:100%;max-width:640px;aspect-ratio:1/1;margin-inline:auto;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .rg-cv:active{cursor:grabbing}
+.rg-cw{position:relative;max-width:640px;margin-inline:auto}
+.rg-lab{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.rg-l{position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font:600 13px/20px var(--sans);color:#EFE6D6;-webkit-text-stroke:4px rgba(20,38,31,.9);paint-order:stroke fill}
+.rg-l.big{font-weight:700;font-size:14px}
+.rg-lab.sm .rg-l{font-size:12px}
+.rg-lab.sm .rg-l.big{font-size:13px}
 .rg-cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:4px auto 0;padding-inline:16px;font:400 14px/20px var(--sans);color:#B9B0A1;text-align:center}
 .rg p.rg-cap{color:#B9B0A1}
 .rg-cap b{font-weight:600;color:#EFE6D6}
@@ -55,6 +61,13 @@
 .rg-list summary::before{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid #B9B0A1;border-radius:50%;font:400 16px/1 var(--sans)}
 .rg-list[open] summary::before{content:"–"}
 .rg-list-in h3{display:flex;align-items:center;gap:8px;font:600 12px/16px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#B9B0A1;margin:22px 0 10px}
+.rg .rg-z{min-width:44px;justify-content:center;font-size:20px;line-height:1;padding:8px 0}
+.rg .rg-z:disabled{opacity:.4;cursor:default}
+.rg-fler{margin-top:18px}
+.rg-fler summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #34493E;border-radius:var(--r-pill);font:500 13px/18px var(--sans);list-style:none}
+.rg-fler summary::-webkit-details-marker{display:none}
+.rg-fler[open] summary{display:none}
+.rg-fler .rg-rel{margin-top:18px}
 .rg-fel .rg-cv,.rg-fel .rg-ctl{display:none}
 @media (max-width:900px){
   .rg{padding-block:48px}

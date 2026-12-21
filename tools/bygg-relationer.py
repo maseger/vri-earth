@@ -175,8 +175,10 @@ def main():
         hem[i]=max(rumcnt[i].items(),key=lambda kv:(kv[1]/rumtot[kv[0]],kv[1]))[0]
     rum_ids=[r[0] for r in RUM if any(h==r[0] for h in hem.values())]
     nodes=rum_ids+ids
+    stomme=edges
+    edges=sorted(((a,b,len(l)) for (a,b),l in pair.items() if a in ids and b in ids),key=lambda e:(-e[2],e[0],e[1]))
     alla=edges+[(i,hem[i],1) for i in ids]
-    P=layout(nodes,[(a,b,w) for a,b,w in edges]+[(i,hem[i],0.6) for i in ids])
+    P=layout(nodes,[(a,b,w) for a,b,w in stomme]+[(i,hem[i],0.6) for i in ids])
     ix={k:i for i,k in enumerate(nodes)}; vd={v[0]:v for v in V}; rd={r[0]:r for r in RUM}
     miss=0; val={}
     for a,b,w in sorted(edges,key=lambda e:len(pair[tuple(sorted((e[0],e[1])))])):
