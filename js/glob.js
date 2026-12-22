@@ -13,13 +13,13 @@
   var T = {
     sv: {
       k: 'Relationerna', h: 'Platsens väv',
-      p: 'Varje punkt är något som finns i böckerna om Vreta. En båge betyder att två saker nämns i samma mening. Ju fler meningar, desto tjockare båge. På håll syns bara de starkaste. Zooma in, så kommer de svagare fram.',
+      p: 'Varje punkt är något som finns i böckerna om Vreta. En båge betyder att två saker nämns i samma mening. Ju fler meningar, desto tjockare båge. På håll syns bara de starkaste. Zooma in, så kommer de svagare fram. Planscherna och kartans akvareller är egna, fyrkantiga punkter, bundna till det som deras texter nämner.',
       q: 'Ett ekosystem är inte starkt för att det har många arter, utan för att arterna har många relationer.', qc: 'Caféet och Shopen, kap. 11',
       s1: 'punkter', s2: 'slag', s3: 'bågar',
-      hint: 'Dra för att snurra. Nyp eller tryck på plus och minus för att zooma. Välj en punkt för att se allt den nämns tillsammans med. Dubbeltryck för att läsa om den.', zin: 'Zooma in', zut: 'Zooma ut', och: 'och', relm: function (n) { return n === 1 ? 'Nämns tillsammans i en mening' : 'Nämns tillsammans i ' + n + ' meningar'; }, relv: function (k) { return 'Här visas ' + k + ' av dem.'; }, omk: 'Läs om ', bok: 'Så står det i böckerna', stang: 'Stäng', tips: 'Tryck på en annan punkt för att se vad som förenar dem.', capm: function (n) { return n === 1 ? 'en mening' : n + ' meningar'; }, fler: function (n) { return 'Visa ' + n + ' till'; }, q1: '”', q2: '”', filt: 'Visa ett slag', las: 'Läs meningarna', lasr: 'Se sakerna', cap: function (n) { return n === 1 ? 'nämns tillsammans med en sak' : 'nämns tillsammans med ' + n + ' saker'; }, capr: function (n) { return n === 1 ? 'en sak nämns mest här' : n + ' saker nämns mest här'; },
+      hint: 'Dra för att snurra. Nyp eller tryck på plus och minus för att zooma. Välj en punkt för att se allt den nämns tillsammans med. Dubbeltryck för att läsa om den.', zin: 'Zooma in', zut: 'Zooma ut', och: 'och', relm: function (n) { return n === 1 ? 'Nämns tillsammans i en mening' : 'Nämns tillsammans i ' + n + ' meningar'; }, relv: function (k) { return 'Här visas ' + k + ' av dem.'; }, omk: 'Läs om ', bok: 'Så står det i böckerna', stang: 'Stäng', bilder: 'Planscher och akvareller', bfler: function (n) { return 'Visa ' + n + ' bilder till'; }, oppna: { plansch: 'Öppna planschen', bild: 'Gå till rummet' }, ibok: 'Hör till boken', namner: 'Texten nämner', txt: { plansch: 'Planschens text', bild: 'Bildtexten på kartan' }, reli: function (a, b, n) { return 'Texten till ' + a + ' nämner ' + b + (n > 1 ? ' i ' + n + ' meningar' : ''); }, capi: function (n) { return n === 1 ? 'texten nämner en sak' : 'texten nämner ' + n + ' saker'; }, bildalt: { plansch: 'Plansch: ', bild: 'Akvarell: ' }, tom: function (t) { return 'Böckerna har ingen egen mening om ' + t + '. Se vad den nämns tillsammans med i listan.'; }, seb: function (a, b, n) { return a + ' och ' + b + ': se ' + (n === 1 ? 'meningen' : 'de ' + n + ' meningarna'); }, tips: 'Tryck på en annan punkt för att se vad som förenar dem.', capm: function (n) { return n === 1 ? 'en mening' : n + ' meningar'; }, fler: function (n) { return 'Visa ' + n + ' till'; }, q1: '”', q2: '”', filt: 'Visa ett slag', las: 'Läs meningarna', lasr: 'Se sakerna', cap: function (n) { return n === 1 ? 'nämns tillsammans med en sak' : 'nämns tillsammans med ' + n + ' saker'; }, capr: function (n) { return n === 1 ? 'en sak nämns mest här' : n + ' saker nämns mest här'; },
       pause: 'Stanna klotet', play: 'Låt klotet snurra', reset: 'Visa hela klotet',
       list: 'Alla punkter som lista', alla: 'Alla',
-      canvas: 'Ett klot med platsens rum, platser, liv, material, mat, himmel och högtider som punkter, sammanbundna med bågar. Samma innehåll finns som lista under klotet.',
+      canvas: 'Ett klot med platsens rum, platser, liv, material, mat, himmel, högtider, planscher och akvareller som punkter, sammanbundna med bågar. Samma innehåll finns som lista under klotet.',
       men: function (n) { return n === 1 ? 'Nämns i en mening' : 'Nämns i ' + n + ' meningar'; },
       hem: 'Nämns mest i', hor: 'Nämns tillsammans med', ur: 'Ur', saker: 'Nämns mest här', ga: 'Gå till rummet',
       ggr: function (n) { return n === 1 ? 'en mening' : n + ' meningar'; },
@@ -27,13 +27,13 @@
     },
     en: {
       k: 'The relations', h: 'The weave of the place',
-      p: 'Each point is something found in the books about Vreta. An arc means two things are named in the same sentence. The more sentences, the thicker the arc. From a distance only the strongest show. Zoom in and the weaker ones appear.',
+      p: 'Each point is something found in the books about Vreta. An arc means two things are named in the same sentence. The more sentences, the thicker the arc. From a distance only the strongest show. Zoom in and the weaker ones appear. The plates and the watercolours from the map are square points of their own, tied to what their texts name.',
       q: 'An ecosystem is not strong because it has many species, but because the species have many relationships.', qc: 'The Café and the Shop, ch. 11',
       s1: 'points', s2: 'kinds', s3: 'arcs',
-      hint: 'Drag to spin. Pinch or press plus and minus to zoom. Choose a point to see everything it is named together with. Double-press to read about it.', zin: 'Zoom in', zut: 'Zoom out', och: 'and', relm: function (n) { return n === 1 ? 'Named together in one sentence' : 'Named together in ' + n + ' sentences'; }, relv: function (k) { return k + ' of them are shown here.'; }, omk: 'Read about ', bok: 'From the books', stang: 'Close', tips: 'Press another point to see what joins them.', capm: function (n) { return n === 1 ? 'one sentence' : n + ' sentences'; }, fler: function (n) { return 'Show ' + n + ' more'; }, q1: '“', q2: '”', filt: 'Show one kind', las: 'Read the sentences', lasr: 'See the things', cap: function (n) { return n === 1 ? 'named together with one thing' : 'named together with ' + n + ' things'; }, capr: function (n) { return n === 1 ? 'one thing is named mostly here' : n + ' things are named mostly here'; },
+      hint: 'Drag to spin. Pinch or press plus and minus to zoom. Choose a point to see everything it is named together with. Double-press to read about it.', zin: 'Zoom in', zut: 'Zoom out', och: 'and', relm: function (n) { return n === 1 ? 'Named together in one sentence' : 'Named together in ' + n + ' sentences'; }, relv: function (k) { return k + ' of them are shown here.'; }, omk: 'Read about ', bok: 'From the books', stang: 'Close', bilder: 'Plates and watercolours', bfler: function (n) { return 'Show ' + n + ' more pictures'; }, oppna: { plansch: 'Open the plate', bild: 'Go to the room' }, ibok: 'Belongs to the book', namner: 'The text names', txt: { plansch: 'The text of the plate', bild: 'The caption on the map' }, reli: function (a, b, n) { return 'The text for ' + a + ' names ' + b + (n > 1 ? ' in ' + n + ' sentences' : ''); }, capi: function (n) { return n === 1 ? 'the text names one thing' : 'the text names ' + n + ' things'; }, bildalt: { plansch: 'Plate: ', bild: 'Watercolour: ' }, tom: function (t) { return 'The books have no sentence of their own about ' + t + '. See what it is named together with in the list.'; }, seb: function (a, b, n) { return a + ' and ' + b + ': see ' + (n === 1 ? 'the sentence' : 'the ' + n + ' sentences'); }, tips: 'Press another point to see what joins them.', capm: function (n) { return n === 1 ? 'one sentence' : n + ' sentences'; }, fler: function (n) { return 'Show ' + n + ' more'; }, q1: '“', q2: '”', filt: 'Show one kind', las: 'Read the sentences', lasr: 'See the things', cap: function (n) { return n === 1 ? 'named together with one thing' : 'named together with ' + n + ' things'; }, capr: function (n) { return n === 1 ? 'one thing is named mostly here' : n + ' things are named mostly here'; },
       pause: 'Stop the globe', play: 'Let the globe spin', reset: 'Show the whole globe',
       list: 'All points as a list', alla: 'All',
-      canvas: 'A globe with the rooms, places, life, materials, food, sky and feasts of the place as points, joined by arcs. The same content is available as a list below the globe.',
+      canvas: 'A globe with the rooms, places, life, materials, food, sky, feasts, plates and watercolours of the place as points, joined by arcs. The same content is available as a list below the globe.',
       men: function (n) { return n === 1 ? 'Named in one sentence' : 'Named in ' + n + ' sentences'; },
       hem: 'Named mostly in', hor: 'Named together with', ur: 'From', saker: 'Named mostly here', ga: 'Go to the room',
       ggr: function (n) { return n === 1 ? 'one sentence' : n + ' sentences'; },
@@ -41,7 +41,7 @@
     }
   };
   /* färger ur sajtens palett, valda för nattskog som botten */
-  var COL = { rum: '#E6B65A', plats: '#E8836F', liv: '#9DB07E', material: '#A2724D', mat: '#EFE6D6', himmel: '#9FC0C3', hogtid: '#B596B1' };
+  var COL = { rum: '#E6B65A', plats: '#E8836F', liv: '#9DB07E', material: '#A2724D', mat: '#EFE6D6', himmel: '#9FC0C3', hogtid: '#B596B1', plansch: '#B9B0A1', bild: '#6B8F9A' };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   function html(o) {
@@ -74,8 +74,8 @@
     var rnd = (function (s) { return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; })(4711);
     N.forEach(function (n) { var a = rnd() * 6.283, b = Math.acos(2 * rnd() - 1), r = 1.7 + rnd() * 1.3; n.s = [r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a)]; n.d = rnd() * 0.35; });
     (function () { var best = 0, bi = -1; N.forEach(function (n, i) { if (n.nb.length > best) { best = n.nb.length; bi = i; } }); if (bi >= 0) { var p = N[bi].p; START = [Math.atan2(-p[0], p[2]) - 0.3, Math.max(-0.6, Math.min(0.6, Math.atan2(p[1], Math.sqrt(p[0] * p[0] + p[2] * p[2])) - 0.1))]; } })();
-    var maxc = 1; N.forEach(function (n) { if (n.g !== 'rum' && n.c > maxc) maxc = n.c; });
-    N.forEach(function (n) { n.r = n.g === 'rum' ? 7.5 : 3.6 + 6.2 * Math.sqrt(n.c / maxc); });
+    var maxc = 1; N.forEach(function (n) { if (n.g !== 'rum' && !n.img && n.c > maxc) maxc = n.c; });
+    N.forEach(function (n) { n.r = n.g === 'rum' ? 7.5 : n.img ? 3.4 + 0.5 * Math.min(n.c, 4) : 3.6 + 6.2 * Math.sqrt(n.c / maxc); });
 
     var W = 0, H = 0, dpr = 1, zoom = 1, zt = 1, ZMIN = 0.75, ZMAX = 2.2, yaw = 0.6, pitch = 0.28, vy = 0, vp = 0, sel = -1, sel2 = -1, hov = -1, filt = null;
     var tgt = null, intro = 0, t0 = 0, last = 0, lastTouch = 0, spin = true, vis = false, dirty = true, raf = 0, dead = false;
@@ -165,9 +165,10 @@
       var order = []; for (i = 0; i < N.length; i++) order.push(i); order.sort(function (a, c) { return P[a][3] - P[c][3]; });
       var br = 1 + (calm ? 0 : 0.06 * Math.sin(now / 1400));
       for (o = 0; o < order.length; o++) {
-        i = order[o]; n = N[i]; q = P[i]; var act = active(i), front = q[3] > 0, vf = sel >= 0 && act ? 1 : nf[i], a = (front ? 1 : 0.34) * (act ? 1 : 0.16) * (0.2 + 0.8 * vf), r = n.r * q[2] * (0.72 + 0.28 * vf) * (zoom > 1 ? 1 / Math.sqrt(zoom) : 1) * (i === sel ? 1.25 : 1) * (i === hov ? 1.15 : 1), c = COL[n.g] || '#EFE6D6';
+        i = order[o]; n = N[i]; q = P[i]; var act = active(i), front = q[3] > 0, vf = (sel >= 0 && act) || (filt && filt === n.g) ? 1 : nf[i], a = (front ? 1 : 0.34) * (act ? 1 : 0.16) * (n.img ? vf : 0.2 + 0.8 * vf), r = n.r * q[2] * (0.72 + 0.28 * vf) * (zoom > 1 ? 1 / Math.sqrt(zoom) : 1) * (i === sel ? 1.25 : 1) * (i === hov ? 1.15 : 1), c = COL[n.g] || '#EFE6D6';
         if (front && act && vf > 0.5) { ctx.fillStyle = rgba(c, 0.16 * a); ctx.beginPath(); ctx.arc(q[0], q[1], r * 2.3 * br, 0, 6.2832); ctx.fill(); }
-        if (n.g === 'rum') { ctx.fillStyle = rgba('#14261F', 0.9 * a); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 6.2832); ctx.fill(); ctx.strokeStyle = rgba(c, a); ctx.lineWidth = 2 * q[2]; ctx.stroke(); ctx.fillStyle = rgba(c, a); ctx.beginPath(); ctx.arc(q[0], q[1], r * 0.38, 0, 6.2832); ctx.fill(); }
+        if (n.img) { if (a < 0.02) continue; ctx.fillStyle = rgba(c, a); ctx.fillRect(q[0] - r, q[1] - r * 1.2, r * 2, r * 2.4); if (front && act) { ctx.fillStyle = rgba('#14261F', 0.55 * a); ctx.fillRect(q[0] - r * 0.55, q[1] - r * 0.75, r * 1.1, r * 1.0); } }
+        else if (n.g === 'rum') { ctx.fillStyle = rgba('#14261F', 0.9 * a); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 6.2832); ctx.fill(); ctx.strokeStyle = rgba(c, a); ctx.lineWidth = 2 * q[2]; ctx.stroke(); ctx.fillStyle = rgba(c, a); ctx.beginPath(); ctx.arc(q[0], q[1], r * 0.38, 0, 6.2832); ctx.fill(); }
         else { ctx.fillStyle = rgba(c, a); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 6.2832); ctx.fill(); if (front && act) { ctx.fillStyle = rgba('#FFFFFF', 0.35 * a); ctx.beginPath(); ctx.arc(q[0] - r * 0.28, q[1] - r * 0.3, r * 0.34, 0, 6.2832); ctx.fill(); } }
         if (i === sel || i === sel2) { ctx.strokeStyle = 'rgba(248,242,230,.95)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(q[0], q[1], r + 5, 0, 6.2832); ctx.stroke(); }
       }
@@ -175,7 +176,7 @@
       var now2 = {};
       if (k > 0.75) {
         var la2 = ease((k - 0.75) / 0.25), cand2 = [];
-        for (i = 0; i < N.length; i++) { q = P[i]; if (q[3] < 0.12 || !active(i) || q[0] < -20 || q[0] > W + 20 || q[1] < -20 || q[1] > H + 20) continue; if (sel < 0 && nf[i] < 0.6) continue; n = N[i]; cand2.push([i, (i === sel || i === sel2 ? 1000 : 0) + (i === hov ? 500 : 0) + (sel >= 0 ? 200 : 0) + (n.g === 'rum' ? 14 : n.r) + q[3] * 9]); }
+        for (i = 0; i < N.length; i++) { q = P[i]; if (q[3] < 0.12 || !active(i) || q[0] < -20 || q[0] > W + 20 || q[1] < -20 || q[1] > H + 20) continue; if (sel < 0 && nf[i] < 0.6 && !(filt && filt === N[i].g)) continue; n = N[i]; cand2.push([i, (i === sel || i === sel2 ? 1000 : 0) + (i === hov ? 500 : 0) + (sel >= 0 ? 200 : 0) + (n.g === 'rum' ? 14 : n.r) + q[3] * 9]); }
         cand2.sort(function (a, c) { return c[1] - a[1]; });
         var boxes = [], fs = W < 420 ? 12 : 13, max = (W < 420 ? 13 : 20) + (sel >= 0 ? 14 : 0);
         for (o = 0; o < cand2.length && boxes.length < max; o++) {
@@ -225,16 +226,19 @@
     function gname(g) { for (var i = 0; i < grp.length; i++) if (grp[i][0] === g) return grp[i][1]; return ''; }
     var cap = sec.querySelector('.rg-cap'), hint = sec.querySelector('.rg-hint');
     function ctl() { spinBtn.hidden = calm || sel >= 0; }
-    function bq(x) { return x ? '<blockquote>' + L.q1 + esc(x[0]) + L.q2 + '<cite>' + L.ur + ' <a href="#' + esc(x[1]) + '">' + esc(rum[x[1]] || '') + '</a></cite></blockquote>' : ''; }
+    function bq(x) { if (!x) return ''; var src = x[2] ? (x[3] ? '<a href="#' + esc(x[3]) + '">' + esc(x[2]) + '</a>' : esc(x[2])) : '<a href="#' + esc(x[1]) + '">' + esc(rum[x[1]] || '') + '</a>'; return '<blockquote>' + L.q1 + esc(x[0]) + L.q2 + '<cite>' + L.ur + ' ' + src + '</cite></blockquote>'; }
+    function fig(n) { return '<figure class="rg-fig rg-fig-' + n.g + '"><img src="' + esc(n.img) + '" alt="' + esc(L.bildalt[n.g] + n.t) + '" width="' + n.wh[0] + '" height="' + n.wh[1] + '" loading="lazy" decoding="async"></figure>'; }
+    function thumbs(list) { if (!list.length) return ''; var one = function (j) { var m = N[j]; return '<button type="button" class="rg-th" data-rg="' + j + '"><img src="' + esc(m.img) + '" alt="" width="' + m.wh[0] + '" height="' + m.wh[1] + '" loading="lazy" decoding="async"><span>' + esc(m.t) + '</span></button>'; }, f = list.length > 6 ? 4 : list.length, h = '<p class="rg-sub">' + L.bilder + '</p><div class="rg-ths">' + list.slice(0, f).map(one).join('') + '</div>'; if (list.length > f) h += '<details class="rg-fler"><summary>' + L.bfler(list.length - f) + '</summary><div class="rg-ths">' + list.slice(f).map(one).join('') + '</div></details>'; return h; }
+    function oppna(n) { return n.url ? '<p class="rg-meta"><a class="rg-go" href="#' + esc(n.url) + '">' + L.oppna[n.g] + ' →</a></p>' : ''; }
     function edgeOf(a, b) { var nb = N[a].nb; for (var k = 0; k < nb.length; k++) if (nb[k][0] === b) return nb[k][1]; return -1; }
     var desc = sec.querySelector('.rg-desc');
     function hideDesc() { if (!desc.hidden) { desc.hidden = true; desc.innerHTML = ''; } desc.dataset.i = -1; }
     function showDesc(i, focus) {
       var n = N[i]; desc.dataset.i = i; if (sel !== i || sel2 >= 0) select(i);
-      var h = '<span class="eyebrow"><i class="rg-dot" style="background:' + COL[n.g] + '"></i>' + esc(gname(n.g)) + '</span><h3 tabindex="-1">' + esc(n.t) + '</h3><p class="rg-sub">' + L.bok + '</p><div class="rg-rel">';
-      (n.om || []).forEach(function (x) { h += bq(x); }); h += '</div>' + (n.g === 'rum' ? '<p class="rg-meta"><a class="rg-go" href="#' + esc(n.id) + '">' + L.ga + ' →</a></p>' : '') + '<p class="rg-meta"><button type="button" class="chip rg-dclose">' + L.stang + '</button></p>';
+      var h = '<span class="eyebrow"><i class="rg-dot" style="background:' + COL[n.g] + '"></i>' + esc(gname(n.g)) + '</span><h3 tabindex="-1">' + esc(n.t) + '</h3>' + (n.img ? fig(n) : '') + '<p class="rg-sub">' + (n.img ? L.txt[n.g] : L.bok) + '</p><div class="rg-rel">';
+      (n.om || []).forEach(function (x) { h += bq(x); }); if (!(n.om && n.om.length)) h += '<p class="rg-meta">' + L.tom(esc(n.t)) + '</p>'; h += '</div>' + (n.g === 'rum' ? '<p class="rg-meta"><a class="rg-go" href="#' + esc(n.id) + '">' + L.ga + ' →</a></p>' : n.img ? oppna(n) : '') + '<p class="rg-meta"><button type="button" class="chip rg-dclose">' + L.stang + '</button></p>';
       desc.innerHTML = h; desc.hidden = false;
-      var r = desc.getBoundingClientRect(); if (r.top < 70 || r.bottom > window.innerHeight - 70) desc.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+      var r = desc.getBoundingClientRect(), bot = window.innerHeight - 84, dy = 0; if (r.top < 84) dy = r.top - 84; else if (r.bottom > bot) dy = Math.min(r.bottom - bot, r.top - 84); if (dy) window.scrollBy({ top: dy, behavior: calm ? 'auto' : 'smooth' });
       if (focus) { var hd = desc.querySelector('h3'); if (hd) hd.focus({ preventScroll: true }); }
     }
     function relate(a, b) {
@@ -243,7 +247,7 @@
       var m = [A.p[0] + B.p[0], A.p[1] + B.p[1], A.p[2] + B.p[2]], ml = Math.hypot(m[0], m[1], m[2]) || 1; m = [m[0] / ml, m[1] / ml, m[2] / ml];
       tgt = [Math.atan2(-m[0], m[2]), Math.max(-1.1, Math.min(1.1, Math.atan2(m[1], Math.sqrt(m[0] * m[0] + m[2] * m[2])) - 0.08))]; vy = vp = 0;
       var ch = function (j) { return '<button type="button" class="chip" data-rg="' + j + '"><i class="rg-dot" style="background:' + COL[N[j].g] + '"></i>' + esc(N[j].t) + '</button>'; };
-      var h = '<span class="eyebrow">' + L.k + '</span><h3 tabindex="-1">' + esc(A.t) + ' ' + L.och + ' ' + esc(B.t) + '</h3><p class="rg-meta">' + L.relm(e[2]) + (e[2] > e[3].length ? '. ' + L.relv(e[3].length) : '') + '</p><div class="rg-rel rg-relq">';
+      var h = '<span class="eyebrow">' + L.k + '</span><h3 tabindex="-1">' + esc(A.t) + ' ' + L.och + ' ' + esc(B.t) + '</h3><p class="rg-meta">' + (A.img || B.img ? (A.img ? L.reli(esc(A.t), esc(B.t), e[2]) : L.reli(esc(B.t), esc(A.t), e[2])) : L.relm(e[2])) + (e[2] > e[3].length ? '. ' + L.relv(e[3].length) : '') + '</p>' + (A.img ? fig(A) : B.img ? fig(B) : '') + '<div class="rg-rel rg-relq">';
       e[3].forEach(function (x) { h += bq(x); }); h += '</div><div class="rg-nb rg-pair">' + ch(a) + ch(b) + '</div>';
       pane.innerHTML = h;
       cap.innerHTML = '<b>' + esc(A.t) + ' ' + L.och + ' ' + esc(B.t) + '</b> <span>' + L.capm(e[2]) + '</span> <button type="button" class="chip rg-jump">' + L.las + ' ↓</button>';
@@ -258,20 +262,25 @@
       var h = '<span class="eyebrow"><i class="rg-dot" style="background:' + COL[n.g] + '"></i>' + esc(gname(n.g)) + '</span><h3 tabindex="-1">' + esc(n.t) + '</h3>';
       if (n.g === 'rum') {
         h += '<p class="rg-meta"><a class="rg-go" href="#' + esc(n.id) + '">' + L.ga + ' →</a></p>';
-        if (n.kids.length) { h += '<p class="rg-sub">' + L.saker + '</p><div class="rg-nb">'; n.kids.slice().sort(function (a, b) { return N[b].c - N[a].c; }).forEach(function (j) { h += '<button type="button" class="chip" data-rg="' + j + '"><i class="rg-dot" style="background:' + COL[N[j].g] + '"></i>' + esc(N[j].t) + '</button>'; }); h += '</div>'; }
+        var kb = n.kids.filter(function (j) { return N[j].img; }), kt = n.kids.filter(function (j) { return !N[j].img; });
+        if (kt.length) { h += '<p class="rg-sub">' + L.saker + '</p><div class="rg-nb">'; kt.slice().sort(function (a, b) { return N[b].c - N[a].c; }).forEach(function (j) { h += '<button type="button" class="chip" data-rg="' + j + '"><i class="rg-dot" style="background:' + COL[N[j].g] + '"></i>' + esc(N[j].t) + '</button>'; }); h += '</div>'; }
+        h += thumbs(kb);
       } else {
-        h += '<p class="rg-meta">' + L.men(n.c) + (n.h && rum[n.h] ? ' · ' + L.hem + ' <a href="#' + esc(n.h) + '">' + esc(rum[n.h]) + '</a>' : '') + '</p><p class="rg-meta rg-tips">' + L.tips + '</p>';
-        if (n.nb.length) {
-          h += '<p class="rg-sub">' + L.hor + '</p><ul class="rg-rel">';
-          var item = function (x) { var e = E[x[1]], m = N[x[0]]; return '<li><button type="button" class="chip" data-rg="' + x[0] + '"><i class="rg-dot" style="background:' + COL[m.g] + '"></i>' + esc(m.t) + '</button><span class="rg-w">' + L.ggr(e[2]) + '</span>' + bq(e[3][0]) + '</li>'; };
-          var forst = n.nb.length > 8 ? 6 : n.nb.length; h += n.nb.slice(0, forst).map(item).join('');
+        var nbt = n.nb.filter(function (x) { return !N[x[0]].img; }), nbb = n.nb.filter(function (x) { return N[x[0]].img; }).map(function (x) { return x[0]; });
+        if (n.img) h += fig(n) + (n.l ? '<p class="rg-meta rg-lat">' + esc(n.l) + '</p>' : '') + (n.h && rum[n.h] ? '<p class="rg-meta">' + L.ibok + ' <a href="#' + esc(n.h) + '">' + esc(rum[n.h]) + '</a></p>' : '') + (n.g === 'plansch' ? oppna(n) : '');
+        else h += '<p class="rg-meta">' + L.men(n.c) + (n.h && rum[n.h] ? ' · ' + L.hem + ' <a href="#' + esc(n.h) + '">' + esc(rum[n.h]) + '</a>' : '') + '</p><p class="rg-meta rg-tips">' + L.tips + '</p>';
+        if (nbt.length) {
+          h += '<p class="rg-sub">' + (n.img ? L.namner : L.hor) + '</p><ul class="rg-rel">';
+          var item = function (x) { var e = E[x[1]], m = N[x[0]]; return '<li><button type="button" class="chip" data-rg="' + x[0] + '"><i class="rg-dot" style="background:' + COL[m.g] + '"></i>' + esc(m.t) + '</button>' + (e[3].length > 1 ? '<button type="button" class="chip rg-relb" data-rel="' + x[0] + '" aria-label="' + esc(L.seb(n.t, m.t, e[3].length)) + '">' + L.ggr(e[2]) + ' →</button>' : '<span class="rg-w">' + L.ggr(e[2]) + '</span>') + bq(e[3][0]) + '</li>'; };
+          var forst = nbt.length > 8 ? 6 : nbt.length; h += nbt.slice(0, forst).map(item).join('');
           h += '</ul>';
-          if (n.nb.length > forst) h += '<details class="rg-fler"><summary>' + L.fler(n.nb.length - forst) + '</summary><ul class="rg-rel">' + n.nb.slice(forst).map(item).join('') + '</ul></details>';
+          if (nbt.length > forst) h += '<details class="rg-fler"><summary>' + L.fler(nbt.length - forst) + '</summary><ul class="rg-rel">' + nbt.slice(forst).map(item).join('') + '</ul></details>';
         }
+        h += thumbs(nbb);
       }
       if (n.om && n.om.length) h = h.replace('</h3>', '</h3><p class="rg-meta"><button type="button" class="chip rg-om" data-om="' + i + '">' + L.omk + esc(n.t) + '</button></p>');
       pane.innerHTML = h;
-      cap.innerHTML = '<i class="rg-dot" style="background:' + COL[n.g] + '"></i><b>' + esc(n.t) + '</b> <span>' + (n.g === 'rum' ? L.capr(n.kids.length) : L.cap(n.nb.length)) + '</span> <button type="button" class="chip rg-jump">' + (n.g === 'rum' ? L.lasr : L.las) + ' ↓</button>';
+      cap.innerHTML = '<i class="rg-dot" style="background:' + COL[n.g] + '"></i><b>' + esc(n.t) + '</b> <span>' + (n.g === 'rum' ? L.capr(n.kids.filter(function (j) { return !N[j].img; }).length) : n.img ? L.capi(n.nb.length) : L.cap(n.nb.filter(function (x) { return !N[x[0]].img; }).length)) + '</span> <button type="button" class="chip rg-jump">' + (n.g === 'rum' ? L.lasr : L.las) + ' ↓</button>';
       cap.hidden = false; hint.hidden = true; ctl();
       if (viaList) { var hd = pane.querySelector('h3'); if (hd) hd.focus({ preventScroll: viaList === 2 }); }
       kick();
@@ -289,8 +298,8 @@
     sec.querySelector('.rg-list-in').innerHTML = li;
 
     /* ------------------------------------------------------------ händelser */
-    function pick(x, y) { var P = cv._P, best = -1, bd = 1e9; if (!P) return -1; for (var i = 0; i < N.length; i++) { var q = P[i]; if (q[3] < -0.05) continue; var d = Math.hypot(q[0] - x, q[1] - y), lim = Math.max(N[i].r * q[2] + 10, 22); if (d < lim && d < bd) { bd = d; best = i; } } return best; }
-    var drag = null, pt2 = {}, pinch = null, tap = { i: -1, t: 0 }, hold = 0;
+    function pick(x, y) { var P = cv._P, best = -1, bd = 1e9; if (!P) return -1; for (var i = 0; i < N.length; i++) { var q = P[i]; if (q[3] < -0.05 || (N[i].img && nf[i] < 0.4 && !(sel >= 0 && active(i)) && !(filt && filt === N[i].g))) continue; var d = Math.hypot(q[0] - x, q[1] - y), lim = Math.max(N[i].r * q[2] + 10, 22); if (d < lim && d < bd) { bd = d; best = i; } } return best; }
+    var drag = null, pt2 = {}, pinch = null, tap = { i: -1, t: 0 }, hold = 0, slapp = 0;
     function np() { var k = 0; for (var q in pt2) k++; return k; }
     function pd() { var a = []; for (var q in pt2) a.push(pt2[q]); return Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); }
     function xy(e) { var b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
@@ -305,9 +314,9 @@
     });
     function up(e) { delete pt2[e.pointerId]; if (np() < 2) pinch = null; if (!drag) return; var d = drag; drag = null; lastTouch = performance.now(); if (!d.moved) { vy = vp = 0; var i = pick(d.p[0], d.p[1]), nu = performance.now(), dbl = i >= 0 && tap.i === i && nu - tap.t < 420; tap = { i: dbl ? -1 : i, t: nu }; hold = dbl || calm ? 0 : nu + 430; /* vänta med vridningen så att ett andra tryck träffar samma punkt */
         if (i < 0) { if (sel >= 0) select(-1); }
-        else if (dbl) { showDesc(i); }
+        else if (dbl) { clearTimeout(slapp); showDesc(i); }
         else if (sel >= 0 && sel2 < 0 && i !== sel && edgeOf(sel, i) >= 0) { relate(sel, i); }
-        else if (i === sel && sel2 < 0) { select(-1); }
+        else if (i === sel && sel2 < 0) { clearTimeout(slapp); slapp = setTimeout(function () { if (sel === i && sel2 < 0 && desc.hidden) select(-1); }, calm ? 0 : 430); }
         else { select(i); }
         if (sel >= 0 && !dbl) { var cb = cap.getBoundingClientRect(), over = cb.bottom - (window.innerHeight - 76); if (over > 0) window.scrollBy({ top: over, behavior: calm ? 'auto' : 'smooth' }); }
       } else if (performance.now() - d.t > 90) { vy = vp = 0; } if (calm) vy = vp = 0; kick(); }
@@ -316,6 +325,7 @@
     cv.addEventListener('pointerleave', function () { if (hov >= 0) { hov = -1; kick(); } });
     sec.addEventListener('click', function (e) {
       var b = e.target.closest('[data-rg]'); if (b) { select(+b.dataset.rg, b.dataset.list ? 1 : 2); return; }
+      b = e.target.closest('.rg-relb'); if (b) { relate(sel, +b.dataset.rel); var rh = pane.querySelector('h3'); if (rh) rh.focus({ preventScroll: false }); return; }
       b = e.target.closest('.rg-om'); if (b) { showDesc(+b.dataset.om, true); return; }
       if (e.target.closest('.rg-dclose')) { hideDesc(); var ob = pane.querySelector('.rg-om'); if (ob) ob.focus(); else pane.focus(); return; }
       if (e.target.closest('.rg-jump')) { var hd = pane.querySelector('h3'); pane.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); if (hd) hd.focus({ preventScroll: true }); return; }
@@ -328,7 +338,7 @@
     sec.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sel >= 0) { select(-1); } });
 
     var ro = 'ResizeObserver' in window ? new ResizeObserver(function () { size(); kick(); }) : null; if (ro) ro.observe(cv); else window.addEventListener('resize', size);
-    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { last = 0; kick(); } }, { rootMargin: '80px' }) : null; if (io) io.observe(cv); else vis = true;
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (vis) { last = 0; kick(); } }, { rootMargin: '80px' }) : null; if (io) io.observe(cv); else vis = true;
     function onVis() { if (!document.hidden) { last = 0; kick(); } } document.addEventListener('visibilitychange', onVis);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { wcache = {}; kick(); });
     function destroy() { dead = true; if (ro) ro.disconnect(); if (io) io.disconnect(); document.removeEventListener('visibilitychange', onVis); if (raf) cancelAnimationFrame(raf); }
