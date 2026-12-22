@@ -170,6 +170,10 @@ def layout(nodes,edges,seed=7):
             for k in range(3): P[i][k]+=max(-t,min(t,F[i][k]))
             L=math.sqrt(sum(x*x for x in P[i])); P[i]=[x/L for x in P[i]]
     return P
+# gäller bara planscher: arter och berättelser från andra delar av världen
+UTEPL=re.compile(r'\bmaya|Popol|\bMaya\b|kolibri|hummingbird|anakonda|anaconda',re.I)
+# plansch och sak där ordet är bildligt eller en del av ett annat ord
+INTE={('vw_dec','gaster'),('vw_greens','stjarnor'),('vw_bumble','honung'),('vw_vindar_norden','honung')}
 def bilder(ids,rum_ids,rx,P,ix):
     """Planscher och kartans akvareller som egna punkter. En båge går till det som planschens text eller bildtexten nämner,
     på båda språken. Punkterna läggs intill sina grannar; de första punkternas lägen rörs inte."""
@@ -180,23 +184,28 @@ def bilder(ids,rum_ids,rx,P,ix):
     def traffar(i,ms,me):
         if len(ms)==len(me): par=[(a,b) for a,b in zip(ms,me) if rx[i][0].search(a) and rx[i][1].search(b)]
         else: par=list(zip([a for a in ms if rx[i][0].search(a)],[b for b in me if rx[i][1].search(b)]))
-        return [(a,b) for a,b in par if not UTE.search(a) and not UTE.search(b)]
+        return [(a,b) for a,b in par if not any(u.search(t) for u in(UTE,UTEPL) for t in(a,b))]
+    tit_n=collections.Counter(p['t'] for p in sv if p.get('x'))
     for p in sv:
         q=en.get(p['k'])
         if not q or not p.get('x') or not q.get('x') or (finns is not None and p['f'] not in finns) or not os.path.exists('pl/th/natt/'+p['f']): continue
         ms,me=meningar(p['x']),meningar(q['x']); ts,te=p['t']+('. '+p['l'] if p.get('l') else ''),q['t']+('. '+q['l'] if q.get('l') else '')
         kid='pl-'+p['k']; hk=p['k'].replace('_','-'); hem=next((bok[b] for b in p.get('b',[]) if bok.get(b) in rum_ids),None); egna=[]
         for i in ids:
+            if (p['k'],i) in INTE: continue
             par=traffar(i,ms,me); tit=bool(rx[i][0].search(ts) and rx[i][1].search(te))
             if par or tit: egna.append((tit,len(par),i,par))
         egna.sort(key=lambda e:(-e[0],-e[1],e[2])); egna=egna[:4]
         if not egna: continue
-        lab=('planschen '+p['t'],'the plate '+q['t'])
+        # latinet i den engelska titelns parentes står redan i underrubriken; två planscher med samma namn skiljs åt med månaden
+        tsv,ten=p['t'],re.sub(r'\s*\([^)]*\)\s*$','',q['t']) if q.get('l') else q['t']
+        if tit_n[p['t']]>1 and p.get('m') and q.get('m'): tsv+=' ('+p['m'].lower()+')'; ten+=' ('+q['m']+')'
+        lab=('planschen '+tsv,'the plate '+ten)
         for tit,n,i,par in egna:
             qs=[(a,b,hem or '',lab,'plansch-'+hk) for a,b in par[:3]] or [(ts,te,hem or '',lab,'plansch-'+hk)]
-            kant.append((kid,i,max(1,n),qs))
+            kant.append((kid,i,max(1,n),qs,0))
         k=2 if len(ms)==len(me) else 1
-        ut.append({'id':kid,'g':'plansch','t':(p['t'],q['t']),'l':(p.get('l',''),q.get('l','')),'img':'/pl/th/natt/'+p['f'],'wh':[440,550],'url':'plansch-'+hk,'h':hem,
+        ut.append({'id':kid,'g':'plansch','t':(tsv,ten),'l':(p.get('l',''),q.get('l','')),'img':'/pl/th/natt/'+p['f'],'wh':[440,550],'url':'plansch-'+hk,'h':hem,
                    'om':[(a,b,hem or '',lab,'plansch-'+hk) for a,b in list(zip(ms,me))[:k]]})
     kar={}
     for li,fp in enumerate(('index.html','en/index.html')):
@@ -210,11 +219,11 @@ def bilder(ids,rum_ids,rx,P,ix):
         kid='ak-'+k; hem=b if b in rum_ids else None; lab=('kartan, '+ns,'the map, '+ne); q=(tsv,ten,hem or '',lab,hem or '')
         egna=[i for i in ids if rx[i][0].search(ns+'. '+tsv) and rx[i][1].search(ne+'. '+ten)]
         if not egna and not hem: continue
-        for i in egna: kant.append((kid,i,1,[q]))
+        for i in egna: kant.append((kid,i,1,[q],0 if rx[i][0].search(tsv) and rx[i][1].search(ten) else 1))
         ut.append({'id':kid,'g':'bild','t':(ns,ne),'l':('',''),'img':'/img/'+fil,'wh':[1536,1024],'url':hem or '','h':hem,'om':[q]})
     # lägen: intill grannarna, sedan lite isär
     random.seed(11); gr=collections.defaultdict(list)
-    for a,i,w,_ in kant: gr[a].append((P[ix[i]],1.0))
+    for a,i,w,*_ in kant: gr[a].append((P[ix[i]],1.0))
     Q={}
     for n in ut:
         g=gr[n['id']]+([(P[ix[n['h']]],0.5)] if n['h'] else [])
@@ -234,7 +243,7 @@ def bilder(ids,rum_ids,rx,P,ix):
                 d=[o[k]-a[k] for k in range(3)]; L=math.sqrt(sum(x*x for x in d))+1e-6; f=0.25*w*max(0,L-0.22)
                 for k in range(3): F[k]+=d[k]/L*f
             a=[a[k]+max(-t,min(t,F[k])) for k in range(3)]; L=math.sqrt(sum(x*x for x in a)); Q[n['id']]=[x/L for x in a]
-    for n in ut: n['p']=[round(x,4) for x in Q[n['id']]]; n['c']=sum(w for a,i,w,_ in kant if a==n['id'])
+    for n in ut: n['p']=[round(x,4) for x in Q[n['id']]]; n['c']=sum(w for a,i,w,*_ in kant if a==n['id'])
     return ut,kant
 ANV=collections.Counter()
 def basta(l):
@@ -306,7 +315,7 @@ def main():
             if n['url']: o['url']=n['url']
             if n['h']: o['h']=n['h']
             N.append(o)
-        for a,i,w,qs in sorted(xkant,key=lambda e:(-e[2],e[0],e[1])): Eo.append([xi[a],ix[i],w,[[q[li],q[2],q[3][li],q[4]] for q in qs]])
+        for a,i,w,qs,visar in sorted(xkant,key=lambda e:(-e[2],e[0],e[1])): Eo.append([xi[a],ix[i],w,[[q[li],q[2],q[3][li],q[4]] for q in qs]]+([1] if visar else []))
         out={'grp':[[g[0],g[1+li]] for g in GRP if any(n['g']==g[0] for n in N)],'rum':{r[0]:r[1+li] for r in RUM},'n':N,'e':Eo}
         fp=('data/' if lang=='sv' else 'data/en/')+'relationer.json'
         json.dump(out,open(fp,'w'),ensure_ascii=False,separators=(',',':'))
