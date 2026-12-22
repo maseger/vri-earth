@@ -79,6 +79,7 @@ RUM=[('solglanta','Solglänta','Solglänta'),('verkstaderna','Verkstäderna','Th
 ('koken','Köken','The Kitchens'),('boendet','Boendet','Accommodation'),('cafeet-och-shopen','Caféet och Shopen','The Café and the Shop'),
 ('odlingen','Odlingen','The Garden'),('verktygen','Verktygen','The Tools'),('andligheten','Andligheten','The Spirit'),
 ('kalenderaret','Kalenderåret','The Calendar Year'),('arets-andetag','Årets andetag','The Year’s Breath')]
+V_SV={v[0]:'(?:'+v[4]+')' for v in V}
 def rum_of(path):
     f=path[0]
     if f=='rum': return {'cafeet':'cafeet-och-shopen'}.get(path[1],path[1])
@@ -91,12 +92,20 @@ def bygg(report=False):
     sv=korpus('sv'); en=korpus('en')
     rx={v[0]:(re.compile(v[4],re.I),re.compile(v[5],re.I)) for v in V}
     cnt=collections.Counter(); rumcnt=collections.defaultdict(collections.Counter)
-    pair=collections.defaultdict(list); sett=set(); settpar=set()
+    pair=collections.defaultdict(list); sett=set(); settpar=set(); om=collections.defaultdict(list); rumtxt=collections.defaultdict(list)
     for path,txt in sv.items():
         r=rum_of(path); ens=meningar(en.get(path,''))
-        for si,m in enumerate(meningar(txt)):
+        svm=meningar(txt)
+        if len(svm)==len(ens):
+            for si,m in enumerate(svm):
+                if 50<=len(m)<=230 and '|' not in m and not SVAG.search(m) and not UTE.search(m) and 40<=len(ens[si])<=270: rumtxt[r].append((path,si,m,ens[si]))
+        for si,m in enumerate(svm):
             if UTE.search(m): continue
             hit=[i for i,(a,b) in rx.items() if a.search(m)]
+            if 50<=len(m)<=220 and not SVAG.search(m) and '|' not in m and not re.match(r'\S+ \S+ (det|den|dem)\b',m):
+                for i in hit:
+                    e=[q for q in ens if rx[i][1].search(q) and 40<=len(q)<=260 and not UTE.search(q)]
+                    if e: om[i].append((m,sorted(e,key=lambda q:abs(len(q)-len(m)))[0],r,len(hit),bool(re.match(r'\W*'+V_SV[i],m,re.I))))
             if m not in sett:
                 sett.add(m)
                 for i in hit: cnt[i]+=1; rumcnt[i][r]+=1
@@ -108,9 +117,9 @@ def bygg(report=False):
                         e=[q for q in ens if rx[a][1].search(q) and rx[b][1].search(q) and 40<=len(q)<=260 and not UTE.search(q)]
                         if not e: continue
                         pair[tuple(sorted((a,b)))].append((path,si,m,r,sorted(e,key=lambda q:abs(len(q)-len(m)))[0]))
-    return sv,en,rx,cnt,rumcnt,pair
+    return sv,en,rx,cnt,rumcnt,pair,om,rumtxt
 if __name__=='__main__':
-    sv,en,rx,cnt,rumcnt,pair=bygg()
+    sv,en,rx,cnt,rumcnt,pair,om,rumtxt=bygg()
     if '--stat' in sys.argv:
         for v in V: print(v[0],cnt[v[0]],dict(rumcnt[v[0]].most_common(3)), sum(1 for p in pair if v[0] in p))
         print(len(pair),'par'); 
@@ -166,7 +175,7 @@ def basta(l):
         return s
     return sorted(l,key=score)[0]
 def main():
-    sv,en,rx,cnt,rumcnt,pair=bygg()
+    sv,en,rx,cnt,rumcnt,pair,om,rumtxt=bygg()
     ids,edges=valj(cnt,rumcnt,pair)
     rumtot=collections.Counter()
     for path,txt in sv.items(): rumtot[rum_of(path)]+=len(meningar(txt))
@@ -180,6 +189,22 @@ def main():
     alla=edges+[(i,hem[i],1) for i in ids]
     P=layout(nodes,[(a,b,w) for a,b,w in stomme]+[(i,hem[i],0.6) for i in ids])
     ix={k:i for i,k in enumerate(nodes)}; vd={v[0]:v for v in V}; rd={r[0]:r for r in RUM}
+    besk={}
+    for i in ids:
+        sett2=set(); ut=[]
+        for m,q,r,nh,forst in sorted(om[i],key=lambda x:(not x[4], x[2]!=hem[i], x[3], abs(len(x[0])-130))):
+            if m in sett2: continue
+            sett2.add(m); ut.append((m,q,r))
+            if len(ut)==3: break
+        besk[i]=ut
+    for r in rum_ids:
+        c=sorted(rumtxt[r],key=lambda x:(0 if 'forord' in x[0] else 1 if x[0][-1]==0 or (len(x[0])>1 and x[0][-2:]==(0,)) else 2))
+        ut=[]; sett2=set()
+        for path,si,m,q in c:
+            if m in sett2: continue
+            sett2.add(m); ut.append((m,q,r))
+            if len(ut)==2: break
+        besk[r]=ut
     miss=0; val={}
     for a,b,w in sorted(edges,key=lambda e:len(pair[tuple(sorted((e[0],e[1])))])):
         v=basta(pair[tuple(sorted((a,b)))]); ANV[v[2]]+=1; val[(a,b)]=v
@@ -188,14 +213,18 @@ def main():
         N=[]
         for k in nodes:
             p=[round(x,4) for x in P[ix[k]]]
-            if k in rd: N.append({'id':k,'g':'rum','t':rd[k][1+li],'c':sum(1 for h in hem.values() if h==k),'p':p})
-            else: N.append({'id':k,'g':vd[k][1],'t':vd[k][2+li],'c':cnt[k],'p':p,'h':hem[k]})
+            d=[[b[li],b[2]] for b in besk.get(k,[])]
+            if k in rd: N.append({'id':k,'g':'rum','t':rd[k][1+li],'c':sum(1 for h in hem.values() if h==k),'p':p,'om':d})
+            else: N.append({'id':k,'g':vd[k][1],'t':vd[k][2+li],'c':cnt[k],'p':p,'h':hem[k],'om':d})
         Eo=[]
         for a,b,w in edges:
             path,si,m,r,qe=val[(a,b)]
-            q=m
-            if lang=='en': q=qe
-            Eo.append([ix[a],ix[b],w,q,r] if q else [ix[a],ix[b],w,None,r])
+            qs=[[m if lang=='sv' else qe,r]]; sett3={m}
+            for x in sorted(pair[tuple(sorted((a,b)))],key=lambda x:(bool(SVAG.search(x[2])),abs(len(x[2])-120))):
+                if x[2] in sett3: continue
+                sett3.add(x[2]); qs.append([x[2] if lang=='sv' else x[4],x[3]])
+                if len(qs)==3: break
+            Eo.append([ix[a],ix[b],w,qs])
         out={'grp':[[g[0],g[1+li]] for g in GRP if any(n['g']==g[0] for n in N)],'rum':{r[0]:r[1+li] for r in RUM},'n':N,'e':Eo}
         fp=('data/' if lang=='sv' else 'data/en/')+'relationer.json'
         json.dump(out,open(fp,'w'),ensure_ascii=False,separators=(',',':'))

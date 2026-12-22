@@ -3,9 +3,20 @@
    Ytan är alltid nattskog (.skymning), så att punkterna lyser lika dag och natt. */
 .rg{background:#14261F;color:#EFE6D6;padding-block:64px;overflow-x:clip;position:relative}
 .rg::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 40%,rgba(31,53,44,.9),rgba(20,38,31,0) 70%);pointer-events:none}
-.rg-g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"txt stage" "filt stage" "pane stage";grid-template-rows:auto auto 1fr;gap:8px 48px;align-items:start}
+.rg-g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"txt stage" "filt stage" "desc stage" "pane stage";grid-template-rows:auto auto auto 1fr;gap:8px 48px;align-items:start}
 .rg-txt{grid-area:txt}
 .rg-filt{grid-area:filt}
+.rg-desc{grid-area:desc;min-width:0;margin-top:24px;padding:20px 20px 16px;border:1px solid #34493E;border-left:2px solid #E6B65A;background:rgba(31,53,44,.55);scroll-margin-top:calc(var(--hdr) + 16px)}
+.rg-desc[hidden]{display:none}
+.rg-desc:focus{outline:none}
+.rg-desc h3{font:600 24px/1.2 var(--sans);margin:0 0 4px}
+.rg-desc .eyebrow{display:flex;align-items:center;gap:8px;color:#E6B65A}
+.rg-desc .rg-rel{gap:16px}
+.rg-desc .rg-meta{margin-top:16px}
+.rg-relq{margin-top:18px}
+.rg-pair{margin-top:22px}
+.rg p.rg-tips{margin-top:10px;font-style:italic}
+.rg-pane .rg-om{margin-top:10px}
 .rg-stage{grid-area:stage;min-width:0;align-self:start}
 @media (min-width:1180px){.rg-stage{position:sticky;top:calc(var(--hdr) + 12px)}}
 .rg-lw{position:relative}
@@ -72,7 +83,7 @@
 .rg-fel .rg-cv,.rg-fel .rg-ctl{display:none}
 @media (max-width:900px){
   .rg{padding-block:48px}
-  .rg-g{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "stage" "pane" "filt";grid-template-rows:none;gap:8px}
+  .rg-g{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "stage" "pane" "filt" "desc";grid-template-rows:none;gap:8px}
   .rg-filt{margin-top:24px;padding-top:8px;border-top:1px solid #34493E}
   .rg-stat{justify-content:center;margin-top:20px}
   .rg-chips{justify-content:center;gap:6px}
