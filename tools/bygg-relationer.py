@@ -4,6 +4,7 @@
 En relation = en mening i böckernas text på sajten där två saker nämns tillsammans.
 Kör från repo-roten: python3 tools/bygg-relationer.py"""
 import json,re,sys,os,collections
+from PIL import Image  # bara för bildernas mått
 sys.path.insert(0,os.path.dirname(__file__))
 from korpus import korpus
 # id, grupp, svensk etikett, engelsk etikett, svensk regex, engelsk regex
@@ -132,7 +133,7 @@ if __name__=='__main__':
 import math,random
 GRP=[('rum','Rum','Rooms'),('plats','Platser','Places'),('liv','Liv','Life'),('material','Material och hantverk','Materials and craft'),
      ('mat','Mat','Food'),('himmel','Himmel, jord och vatten','Sky, soil and water'),('hogtid','Högtider och gäster','Feasts and guests'),
-     ('plansch','Planscher','Plates'),('bild','Akvareller','Watercolours')]
+     ('plansch','Planscher','Plates'),('bild','Bilder från kartan','Pictures from the map')]
 SKIP={'ull','vav'}
 def valj(cnt,rumcnt,pair):
     ids=[v[0] for v in V if v[0] not in SKIP]
@@ -220,7 +221,7 @@ def bilder(ids,rum_ids,rx,P,ix):
         egna=[i for i in ids if rx[i][0].search(ns+'. '+tsv) and rx[i][1].search(ne+'. '+ten)]
         if not egna and not hem: continue
         for i in egna: kant.append((kid,i,1,[q],0 if rx[i][0].search(tsv) and rx[i][1].search(ten) else 1))
-        ut.append({'id':kid,'g':'bild','t':(ns,ne),'l':('',''),'img':'/img/'+fil,'wh':[1536,1024],'url':hem or '','h':hem,'om':[q]})
+        ut.append({'id':kid,'g':'bild','t':(ns,ne),'l':('',''),'img':'/img/'+fil,'wh':list(Image.open('img/'+fil).size),'url':hem or '','h':hem,'om':[q]})
     # lägen: intill grannarna, sedan lite isär
     random.seed(11); gr=collections.defaultdict(list)
     for a,i,w,*_ in kant: gr[a].append((P[ix[i]],1.0))
